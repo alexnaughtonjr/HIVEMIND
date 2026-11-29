@@ -6,17 +6,19 @@ https://thehivemindsolutions.com/
 
 ## Play live, free in your browser
 
-**[▶ Play the full collection](https://raw.githack.com/alexnaughtonjr/HIVEMIND/main/index.html)**
+**[▶ Play the full collection](https://thehivemindsolutions.com/games/)**
 
-- [Bramble](https://raw.githack.com/alexnaughtonjr/games/main/games/bramble/index.html)
-- [Murmur](https://raw.githack.com/alexnaughtonjr/HIVEMIND/main/games/murmur/index.html)
-- [Fathom](https://raw.githack.com/alexnaughtonjr/HIVEMIND/main/games/fathom/index.html)
-- [Snake](https://raw.githack.com/alexnaughtonjr/HIVEMIND/main/games/snake/index.html)
-- [Memory Match](https://raw.githack.com/alexnaughtonjr/HIVEMIND/main/games/memory/index.html)
-- [Vibe Coder](https://raw.githack.com/alexnaughtonjr/HIVEMIND/main/games/vibe-coder/index.html)
-- [Rainline](https://raw.githack.com/alexnaughtonjr/HIVEMIND/main/games/rainline/index.html)
-- [Uplink](https://raw.githack.com/alexnaughtonjr/HIVEMIND/main/games/uplink/index.html)
-- [Slab](https://raw.githack.com/alexnaughtonjr/HIVEMIND/main/games/slab/index.html)
+- [Bramble](https://thehivemindsolutions.com/games/bramble/)
+- [Murmur](https://thehivemindsolutions.com/games/murmur/)
+- [Fathom](https://thehivemindsolutions.com/games/fathom/)
+- [Snake](https://thehivemindsolutions.com/games/snake/)
+- [Memory Match](https://thehivemindsolutions.com/games/memory/)
+- [Vibe Coder](https://thehivemindsolutions.com/games/vibe-coder/)
+- [Rainline](https://thehivemindsolutions.com/games/rainline/)
+- [Uplink](https://thehivemindsolutions.com/games/uplink/)
+- [Slab](https://thehivemindsolutions.com/games/slab/)
+
+Play links open the hosted game. Source for each one is its `games/<slug>/` folder in this repo, also linked in the table below. To run a local copy, see [Run locally](#run-locally-optional).
 
 No install and no sign-up. The 3D games need WebGL.
 
@@ -28,7 +30,7 @@ No install and no sign-up. The 3D games need WebGL.
 
 Roll a hedgehog through a golden-hour orchard. Apples stick to your spines. Shake them through five wicker rings, hop the briars, and reach the burrow before the sun sets. The preview is a real roll. Select it for the MP4.
 
-**Play:** [Play Bramble free in your browser](https://raw.githack.com/alexnaughtonjr/games/main/games/bramble/index.html) · [source](games/bramble/)
+**Play:** [Play Bramble free in your browser](https://thehivemindsolutions.com/games/bramble/) · [source](games/bramble/)
 
 **Controls:** `A` `D` or the arrows steer. `W` speeds up. `S` slows down. Drag the stick, or drag the orchard. Roll over apples, then through a glowing ring. `Space` hops the briars. `P` pauses. `R` starts over.
 
@@ -36,15 +38,15 @@ Roll a hedgehog through a golden-hour orchard. Apples stick to your spines. Shak
 
 | Preview | Game | What you do | Controls |
 |---|---|---|---|
-| <a href="games/bramble/media/gameplay.mp4"><img src="games/bramble/media/preview.gif" alt="Bramble gameplay: apples stick, then a wicker ring" width="180"></a> | [Bramble](https://raw.githack.com/alexnaughtonjr/games/main/games/bramble/index.html) ([source](games/bramble/)) | Roll a hedgehog, stick apples on your spines, and bank them through five rings before sunset. | WASD or the stick. Space hops. P pauses. |
-| <a href="games/murmur/media/gameplay.mp4"><img src="games/murmur/media/preview.gif" alt="Murmur gameplay: warm air, then an amber ring" width="180"></a> | [Murmur](https://raw.githack.com/alexnaughtonjr/HIVEMIND/main/games/murmur/index.html) ([source](games/murmur/)) | Lead a starling flock through eight rings, catch the warm air, and reach the roost before sunset. | WASD or arrows. Mouse or the stick. Space calls. P pauses. |
-| <a href="games/fathom/media/gameplay.mp4"><img src="games/fathom/media/preview.gif" alt="Fathom gameplay" width="180"></a> | [Fathom](https://raw.githack.com/alexnaughtonjr/HIVEMIND/main/games/fathom/index.html) ([source](games/fathom/)) | Log one animal from each ocean zone before the lamp goes dark. | WASD or arrows. Drag the stick. Catch the ring. P pauses. |
-| <a href="games/snake/"><img src="games/snake/media/poster.svg" alt="Snake" width="180"></a> | [Snake](https://raw.githack.com/alexnaughtonjr/HIVEMIND/main/games/snake/index.html) ([source](games/snake/)) | Eat the blue pellets. Avoid the walls and your tail. | Arrows or WASD. Swipe or the pad. Space pauses. |
-| <a href="games/memory/"><img src="games/memory/media/poster.svg" alt="Memory Match" width="180"></a> | [Memory Match](https://raw.githack.com/alexnaughtonjr/HIVEMIND/main/games/memory/index.html) ([source](games/memory/)) | Flip eight pairs and finish in as few moves as you can. | Click, or arrows and Enter. |
-| <a href="games/vibe-coder/"><img src="games/vibe-coder/media/poster.svg" alt="Vibe Coder" width="180"></a> | [Vibe Coder](https://raw.githack.com/alexnaughtonjr/HIVEMIND/main/games/vibe-coder/index.html) ([source](games/vibe-coder/)) | Clear glitchy landing-page shards and deploy before the coffee runs dry. | Click a prompt or press 1–8. Enter deploys. Space pauses. |
-| <a href="games/rainline/"><img src="games/rainline/media/poster.svg" alt="Rainline" width="180"></a> | [Rainline](https://raw.githack.com/alexnaughtonjr/HIVEMIND/main/games/rainline/index.html) ([source](games/rainline/)) | A stick vigilante on a rainy block. Chain strikes and clear the crew. | WASD and mouse. J strikes. Esc pauses. |
-| <a href="games/uplink/"><img src="games/uplink/media/poster.svg" alt="Uplink" width="180"></a> | [Uplink](https://raw.githack.com/alexnaughtonjr/HIVEMIND/main/games/uplink/index.html) ([source](games/uplink/)) | Climb a relay shaft. Ride lifts, zip to green rings, and light the dish. | A D or arrows. Space jumps. Q hooks. |
-| <a href="games/slab/"><img src="games/slab/media/poster.svg" alt="Slab" width="180"></a> | [Slab](https://raw.githack.com/alexnaughtonjr/HIVEMIND/main/games/slab/index.html) ([source](games/slab/)) | Drop glass slabs in a kiln. Keep the overlap and catch the embers. | Space, click, or Drop. P pauses. |
+| <a href="games/bramble/media/gameplay.mp4"><img src="games/bramble/media/preview.gif" alt="Bramble gameplay: apples stick, then a wicker ring" width="180"></a> | [Bramble](https://thehivemindsolutions.com/games/bramble/) ([source](games/bramble/)) | Roll a hedgehog, stick apples on your spines, and bank them through five rings before sunset. | WASD or the stick. Space hops. P pauses. |
+| <a href="games/murmur/media/gameplay.mp4"><img src="games/murmur/media/preview.gif" alt="Murmur gameplay: warm air, then an amber ring" width="180"></a> | [Murmur](https://thehivemindsolutions.com/games/murmur/) ([source](games/murmur/)) | Lead a starling flock through eight rings, catch the warm air, and reach the roost before sunset. | WASD or arrows. Mouse or the stick. Space calls. P pauses. |
+| <a href="games/fathom/media/gameplay.mp4"><img src="games/fathom/media/preview.gif" alt="Fathom gameplay" width="180"></a> | [Fathom](https://thehivemindsolutions.com/games/fathom/) ([source](games/fathom/)) | Log one animal from each ocean zone before the lamp goes dark. | WASD or arrows. Drag the stick. Catch the ring. P pauses. |
+| <a href="games/snake/"><img src="games/snake/media/poster.svg" alt="Snake" width="180"></a> | [Snake](https://thehivemindsolutions.com/games/snake/) ([source](games/snake/)) | Eat the blue pellets. Avoid the walls and your tail. | Arrows or WASD. Swipe or the pad. Space pauses. |
+| <a href="games/memory/"><img src="games/memory/media/poster.svg" alt="Memory Match" width="180"></a> | [Memory Match](https://thehivemindsolutions.com/games/memory/) ([source](games/memory/)) | Flip eight pairs and finish in as few moves as you can. | Click, or arrows and Enter. |
+| <a href="games/vibe-coder/"><img src="games/vibe-coder/media/poster.svg" alt="Vibe Coder" width="180"></a> | [Vibe Coder](https://thehivemindsolutions.com/games/vibe-coder/) ([source](games/vibe-coder/)) | Clear glitchy landing-page shards and deploy before the coffee runs dry. | Click a prompt or press 1–8. Enter deploys. Space pauses. |
+| <a href="games/rainline/"><img src="games/rainline/media/poster.svg" alt="Rainline" width="180"></a> | [Rainline](https://thehivemindsolutions.com/games/rainline/) ([source](games/rainline/)) | A stick vigilante on a rainy block. Chain strikes and clear the crew. | WASD and mouse. J strikes. Esc pauses. |
+| <a href="games/uplink/"><img src="games/uplink/media/poster.svg" alt="Uplink" width="180"></a> | [Uplink](https://thehivemindsolutions.com/games/uplink/) ([source](games/uplink/)) | Climb a relay shaft. Ride lifts, zip to green rings, and light the dish. | A D or arrows. Space jumps. Q hooks. |
+| <a href="games/slab/"><img src="games/slab/media/poster.svg" alt="Slab" width="180"></a> | [Slab](https://thehivemindsolutions.com/games/slab/) ([source](games/slab/)) | Drop glass slabs in a kiln. Keep the overlap and catch the embers. | Space, click, or Drop. P pauses. |
 
 ## Run locally (optional)
 
