@@ -2,7 +2,7 @@
 
 Roll a hedgehog through a golden-hour orchard. Apples stick to your spines. Shake them through five wicker rings, hop the briars, and reach the burrow before the sun sets. The preview is a real roll. Select it for the MP4.
 
-**[▶ Play now in your browser](https://raw.githack.com/alexnaughtonjr/games/main/games/bramble/index.html)**
+**[▶ Play now in your browser](https://thehivemindsolutions.com/games/bramble/)**
 
 Free, no install.
 
@@ -10,7 +10,7 @@ Free, no install.
 
 ## Play
 
-**[▶ Play now in your browser](https://raw.githack.com/alexnaughtonjr/games/main/games/bramble/index.html)**
+**[▶ Play now in your browser](https://thehivemindsolutions.com/games/bramble/)**
 
 Free, no install. WebGL is required. Three.js is the shared copy at `../../shared/vendor/three.min.js`. Bloom comes from `../../shared/bloom.js`. Nothing is loaded from a CDN, and there is no build step.
 

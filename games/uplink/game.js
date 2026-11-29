@@ -76,6 +76,8 @@
   let dustGeo = null;
   let sparkGeo = null;
   let trailGeo = null;
+  let moteMap = null;
+  let moteQuad = null;
   let jumpRing = null;
   let ringLife = 0;
   const pulseRings = [];
@@ -1027,24 +1029,16 @@
     scene.add(vent);
 
     const count = 32;
-    const geo = new THREE.BufferGeometry();
-    const pos = new Float32Array(count * 3);
     const seeds = new Float32Array(count);
-    for (let i = 0; i < count; i++) {
-      pos[i * 3] = (Math.random() - 0.5) * 6.2;
-      pos[i * 3 + 1] = (Math.random() - 0.5) * 0.7;
-      pos[i * 3 + 2] = (Math.random() - 0.5) * 0.35;
-      seeds[i] = Math.random();
-    }
-    geo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
-    const points = new THREE.Points(geo, new THREE.PointsMaterial({
-      color: 0x58a6ff,
-      size: 5,
-      transparent: true,
-      opacity: 0.8,
-      depthWrite: false,
-      sizeAttenuation: true
-    }));
+    const points = moteCloud(count, moteMaterial(0x58a6ff, 0.8, 0.11), (pos) => {
+      for (let i = 0; i < count; i++) {
+        pos[i * 3] = (Math.random() - 0.5) * 6.2;
+        pos[i * 3 + 1] = (Math.random() - 0.5) * 0.7;
+        pos[i * 3 + 2] = (Math.random() - 0.5) * 0.35;
+        seeds[i] = Math.random();
+      }
+    });
+    const geo = points.geometry;
     points.position.set(0, y, 0.25);
     scene.add(points);
     gusts.push({ vent, points, geo, seeds, y, dir, count });
@@ -1053,13 +1047,13 @@
   function updateGusts(dt) {
     for (let i = 0; i < gusts.length; i++) {
       const g = gusts[i];
-      const arr = g.geo.attributes.position.array;
+      const arr = g.geo.attributes.offset.array;
       for (let n = 0; n < g.count; n++) {
         arr[n * 3] += g.dir * dt * (4.2 + g.seeds[n] * 3.1);
         if (arr[n * 3] > 3.35) arr[n * 3] = -3.35;
         if (arr[n * 3] < -3.35) arr[n * 3] = 3.35;
       }
-      g.geo.attributes.position.needsUpdate = true;
+      g.geo.attributes.offset.needsUpdate = true;
       const slit = g.vent.children[1];
       if (slit && slit.material) slit.material.emissiveIntensity = 2.1 + Math.sin(state.time * 9 + i) * 0.5;
     }
@@ -1415,48 +1409,118 @@
     return record;
   }
 
+  // Point sprites are not portable. sizeAttenuation turns a size of 3–7 into a
+  // gl_PointSize of well over 100px at this camera, and WebGL only guarantees a
+  // point size of 1. GPUs whose ALIASED_POINT_SIZE_RANGE is smaller (often 64,
+  // sometimes 1) then draw those points as large squares. A soft billboard quad
+  // keeps the same mote on every GPU and does not touch gameplay.
+  function moteTexture() {
+    if (moteMap) return moteMap;
+    const c = document.createElement("canvas");
+    c.width = 64;
+    c.height = 64;
+    const g = c.getContext("2d");
+    const grd = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+    grd.addColorStop(0, "rgba(255,255,255,1)");
+    grd.addColorStop(0.28, "rgba(255,255,255,0.7)");
+    grd.addColorStop(0.62, "rgba(255,255,255,0.12)");
+    grd.addColorStop(1, "rgba(255,255,255,0)");
+    g.fillStyle = grd;
+    g.fillRect(0, 0, 64, 64);
+    moteMap = new THREE.CanvasTexture(c);
+    moteMap.colorSpace = THREE.SRGBColorSpace;
+    moteMap.needsUpdate = true;
+    return moteMap;
+  }
+
+  function moteMaterial(color, opacity, size) {
+    const mat = new THREE.ShaderMaterial({
+      uniforms: {
+        diffuse: { value: new THREE.Color(color) },
+        opacity: { value: opacity },
+        size: { value: size },
+        moteMap: { value: moteTexture() },
+        fogColor: { value: new THREE.Color() },
+        fogDensity: { value: 0 },
+        fogNear: { value: 1 },
+        fogFar: { value: 2000 }
+      },
+      vertexShader: [
+        "uniform float size;",
+        "attribute vec3 offset;",
+        "varying vec2 vUv;",
+        "#include <common>",
+        "#include <fog_pars_vertex>",
+        "void main() {",
+        "  vUv = uv;",
+        "  vec4 mvPosition = modelViewMatrix * vec4(offset, 1.0);",
+        "  mvPosition.xy += position.xy * size;",
+        "  gl_Position = projectionMatrix * mvPosition;",
+        "  #include <fog_vertex>",
+        "}"
+      ].join("\n"),
+      fragmentShader: [
+        "uniform vec3 diffuse;",
+        "uniform float opacity;",
+        "uniform sampler2D moteMap;",
+        "varying vec2 vUv;",
+        "#include <common>",
+        "#include <fog_pars_fragment>",
+        "void main() {",
+        "  vec4 texel = texture2D(moteMap, vUv);",
+        "  gl_FragColor = vec4(diffuse, opacity) * texel;",
+        "  if (gl_FragColor.a < 0.02) discard;",
+        "  #include <tonemapping_fragment>",
+        "  #include <colorspace_fragment>",
+        "  #include <fog_fragment>",
+        "  #include <premultiplied_alpha_fragment>",
+        "}"
+      ].join("\n"),
+      transparent: true,
+      depthWrite: false,
+      fog: true,
+      toneMapped: true
+    });
+    mat.customProgramCacheKey = () => "uplink-soft-mote";
+    return mat;
+  }
+
+  function moteCloud(count, material, seed) {
+    if (!moteQuad) moteQuad = new THREE.PlaneGeometry(1, 1);
+    const geo = new THREE.InstancedBufferGeometry();
+    geo.setIndex(moteQuad.index.clone());
+    geo.setAttribute("position", moteQuad.attributes.position.clone());
+    geo.setAttribute("uv", moteQuad.attributes.uv.clone());
+    if (moteQuad.attributes.normal) geo.setAttribute("normal", moteQuad.attributes.normal.clone());
+    const offsets = new Float32Array(count * 3);
+    if (seed) seed(offsets);
+    geo.setAttribute("offset", new THREE.InstancedBufferAttribute(offsets, 3).setUsage(THREE.DynamicDrawUsage));
+    geo.instanceCount = count;
+    const mesh = new THREE.Mesh(geo, material);
+    mesh.frustumCulled = false;
+    return mesh;
+  }
+
   function buildAtmosphere() {
-    dustGeo = new THREE.BufferGeometry();
-    const dustPos = new Float32Array(DUST * 3);
-    for (let i = 0; i < DUST; i++) {
-      dustPos[i * 3] = (Math.random() - 0.5) * 7.2;
-      dustPos[i * 3 + 1] = Math.random() * 18;
-      dustPos[i * 3 + 2] = -1 + Math.random() * 2.2;
-    }
-    dustGeo.setAttribute("position", new THREE.BufferAttribute(dustPos, 3));
-    scene.add(new THREE.Points(dustGeo, new THREE.PointsMaterial({
-      color: 0x8b949e,
-      size: 3.2,
-      transparent: true,
-      opacity: 0.55,
-      depthWrite: false,
-      sizeAttenuation: true
-    })));
+    const dust = moteCloud(DUST, moteMaterial(0x8b949e, 0.55, 0.09), (dustPos) => {
+      for (let i = 0; i < DUST; i++) {
+        dustPos[i * 3] = (Math.random() - 0.5) * 7.2;
+        dustPos[i * 3 + 1] = Math.random() * 18;
+        dustPos[i * 3 + 2] = -1 + Math.random() * 2.2;
+      }
+    });
+    dustGeo = dust.geometry;
+    scene.add(dust);
 
-    sparkGeo = new THREE.BufferGeometry();
-    const sparkPos = new Float32Array(SPARKS * 3);
-    for (let i = 0; i < SPARKS; i++) sparkPos[i * 3 + 1] = -40;
-    sparkGeo.setAttribute("position", new THREE.BufferAttribute(sparkPos, 3));
-    scene.add(new THREE.Points(sparkGeo, new THREE.PointsMaterial({
-      color: 0x58a6ff,
-      size: 7,
-      transparent: true,
-      opacity: 0.9,
-      depthWrite: false,
-      sizeAttenuation: true
-    })));
+    const sparks = moteCloud(SPARKS, moteMaterial(0x58a6ff, 0.9, 0.16), (sparkPos) => {
+      for (let i = 0; i < SPARKS; i++) sparkPos[i * 3 + 1] = -40;
+    });
+    sparkGeo = sparks.geometry;
+    scene.add(sparks);
 
-    trailGeo = new THREE.BufferGeometry();
-    const trailPos = new Float32Array(TRAIL * 3);
-    trailGeo.setAttribute("position", new THREE.BufferAttribute(trailPos, 3));
-    scene.add(new THREE.Points(trailGeo, new THREE.PointsMaterial({
-      color: 0x3fb950,
-      size: 5,
-      transparent: true,
-      opacity: 0.75,
-      depthWrite: false,
-      sizeAttenuation: true
-    })));
+    const trail = moteCloud(TRAIL, moteMaterial(0x3fb950, 0.75, 0.11));
+    trailGeo = trail.geometry;
+    scene.add(trail);
 
     jumpRing = new THREE.Mesh(
       new THREE.TorusGeometry(0.32, 0.02, 8, 20),
@@ -1481,7 +1545,7 @@
   }
 
   function updateAtmosphere(dt) {
-    const dustPos = dustGeo.attributes.position.array;
+    const dustPos = dustGeo.attributes.offset.array;
     for (let i = 0; i < DUST; i++) {
       const y = dustPos[i * 3 + 1] + dt * 0.45;
       if (y > player.y + 12) {
@@ -1490,9 +1554,9 @@
         dustPos[i * 3 + 2] = -1 + Math.random() * 2;
       } else dustPos[i * 3 + 1] = y;
     }
-    dustGeo.attributes.position.needsUpdate = true;
+    dustGeo.attributes.offset.needsUpdate = true;
 
-    const sparkPos = sparkGeo.attributes.position.array;
+    const sparkPos = sparkGeo.attributes.offset.array;
     for (let i = 0; i < SPARKS; i++) {
       if (sparkLife[i] <= 0) continue;
       sparkLife[i] -= dt;
@@ -1502,9 +1566,9 @@
       sparkPos[i * 3 + 2] += sparkVel[i * 3 + 2] * dt;
       if (sparkLife[i] <= 0) sparkPos[i * 3 + 1] = -40;
     }
-    sparkGeo.attributes.position.needsUpdate = true;
+    sparkGeo.attributes.offset.needsUpdate = true;
 
-    const trailPos = trailGeo.attributes.position.array;
+    const trailPos = trailGeo.attributes.offset.array;
     for (let i = TRAIL - 1; i > 0; i--) {
       trailPos[i * 3] = trailPos[(i - 1) * 3];
       trailPos[i * 3 + 1] = trailPos[(i - 1) * 3 + 1];
@@ -1513,7 +1577,7 @@
     trailPos[0] = player.x;
     trailPos[1] = player.y + 0.55;
     trailPos[2] = player.z - 0.05;
-    trailGeo.attributes.position.needsUpdate = true;
+    trailGeo.attributes.offset.needsUpdate = true;
 
     if (ringLife > 0) {
       ringLife -= dt;
@@ -1536,7 +1600,7 @@
   }
 
   function burst(x, y, z, count) {
-    const pos = sparkGeo.attributes.position.array;
+    const pos = sparkGeo.attributes.offset.array;
     let n = 0;
     for (let i = 0; i < SPARKS && n < count; i++) {
       if (sparkLife[i] > 0) continue;
