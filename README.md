@@ -17,6 +17,7 @@ https://thehivemindsolutions.com/
 - [Rainline](https://raw.githack.com/alexnaughtonjr/HIVEMIND/main/games/rainline/index.html)
 - [Uplink](https://raw.githack.com/alexnaughtonjr/HIVEMIND/main/games/uplink/index.html)
 - [Slab](https://raw.githack.com/alexnaughtonjr/HIVEMIND/main/games/slab/index.html)
+- [Glint](https://thehivemindsolutions.com/games/glint/)
 
 No install and no sign-up. The 3D games need WebGL.
 
@@ -45,6 +46,7 @@ Roll a hedgehog through a golden-hour orchard. Apples stick to your spines. Shak
 | <a href="games/rainline/"><img src="games/rainline/media/poster.svg" alt="Rainline" width="180"></a> | [Rainline](https://raw.githack.com/alexnaughtonjr/HIVEMIND/main/games/rainline/index.html) ([source](games/rainline/)) | A stick vigilante on a rainy block. Chain strikes and clear the crew. | WASD and mouse. J strikes. Esc pauses. |
 | <a href="games/uplink/"><img src="games/uplink/media/poster.svg" alt="Uplink" width="180"></a> | [Uplink](https://raw.githack.com/alexnaughtonjr/HIVEMIND/main/games/uplink/index.html) ([source](games/uplink/)) | Climb a relay shaft. Ride lifts, zip to green rings, and light the dish. | A D or arrows. Space jumps. Q hooks. |
 | <a href="games/slab/"><img src="games/slab/media/poster.svg" alt="Slab" width="180"></a> | [Slab](https://raw.githack.com/alexnaughtonjr/HIVEMIND/main/games/slab/index.html) ([source](games/slab/)) | Drop glass slabs in a kiln. Keep the overlap and catch the embers. | Space, click, or Drop. P pauses. |
+| <a href="games/glint/media/gameplay.mp4"><img src="games/glint/media/preview.gif" alt="Glint gameplay: a perfect skip on the gold vein" width="180"></a> | [Glint](https://thehivemindsolutions.com/games/glint/) ([source](games/glint/)) | Flick a stone across a dusk lake. Time each skip, kiss the lilies, and tag the far lamp before the glide dies. | A D or the stick steer. Space flicks. P pauses. |
 
 ## Run locally (optional)
 
@@ -54,9 +56,9 @@ cd HIVEMIND
 python3 -m http.server 8080
 ```
 
-Open <http://localhost:8080/>. You can also open [index.html](index.html) and press Play, or open a game folder directly. `npx serve .` serves the same tree. Opening `index.html` from the file system also works for the vendored games. Snake and Memory Match stay fully offline. The 3D games need WebGL. Fathom, Rainline, Uplink, Slab, Vibe Coder, Murmur, and Bramble ship a copy of Three.js in the repo. Nothing in those games is loaded from a CDN.
+Open <http://localhost:8080/>. You can also open [index.html](index.html) and press Play, or open a game folder directly. `npx serve .` serves the same tree. Opening `index.html` from the file system also works for the vendored games. Snake and Memory Match stay fully offline. The 3D games need WebGL. Fathom, Rainline, Uplink, Slab, Vibe Coder, Murmur, Bramble, and Glint ship a copy of Three.js in the repo. Nothing in those games is loaded from a CDN.
 
-On the collection page, press 1–9 to open Snake, Memory Match, Vibe Coder, Rainline, Uplink, Slab, Fathom, Murmur, or Bramble.
+On the collection page, press 1–9 to open Snake, Memory Match, Vibe Coder, Rainline, Uplink, Slab, Fathom, Murmur, or Bramble. Press 0 for Glint.
 
 ## Add a Monday game
 
@@ -83,7 +85,7 @@ Pages use the GitHub Primer dark palette:
 - Green accent `#238636`
 - Blue accent `#58a6ff`
 
-Body text uses Inter, then the system UI stack. Titles, scores, and labels use JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, monospace. Snake, Memory Match, Rainline, Uplink, Slab, Fathom, Murmur, and Bramble do not download fonts. Vibe Coder requests Inter and JetBrains Mono from Google Fonts and falls back to that same stack.
+Body text uses Inter, then the system UI stack. Titles, scores, and labels use JetBrains Mono, ui-monospace, SFMono-Regular, Menlo, monospace. Snake, Memory Match, Rainline, Uplink, Slab, Fathom, Murmur, Bramble, and Glint do not download fonts. Vibe Coder requests Inter and JetBrains Mono from Google Fonts and falls back to that same stack.
 
 ## High scores
 
@@ -100,3 +102,4 @@ Each game keeps a personal best in this browser only, on this device. The number
 | Fathom | Highest score. Logged animals, plus leftover lamp charge. Hits drain points, so the best is the score at the end of the survey. |
 | Murmur | Highest score. 300 for each ring and 80 for each warm column, then 80 for each starling still flying and 30 for each second of daylight left. A harrier scatters three starlings and steals daylight. |
 | Bramble | Highest score. 100 for each red apple banked and 250 for each gold apple, plus 80 for every apple past the third in one ring. The burrow adds 70 for each second of daylight left and 50 for each apple still on your spines. |
+| Glint | Highest score. 120 for a perfect skip, 70 for a good one, and 25 for a slip. A gold-vein landing adds 50, a lily adds 200, and three perfects in a row add 80. The lamp adds 600 plus 10 for each point of glide left. |

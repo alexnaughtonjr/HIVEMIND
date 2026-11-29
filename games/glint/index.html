@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en" class="play">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#0d1117">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="description" content="Flick a flat stone across a dusk lake. Time each skip, kiss the lilies, and tag the far lamp before the glide dies.">
+  <title>Glint</title>
+  <meta property="og:title" content="Glint">
+  <meta property="og:description" content="Flick a flat stone across a dusk lake. Time each skip, kiss the lilies, and tag the far lamp before the glide dies.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://thehivemindsolutions.com/games/glint/">
+  <meta property="og:image" content="https://thehivemindsolutions.com/games/glint/media/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Glint">
+  <meta name="twitter:description" content="Flick a flat stone across a dusk lake. Time each skip, kiss the lilies, and tag the far lamp before the glide dies.">
+  <meta name="twitter:image" content="https://thehivemindsolutions.com/games/glint/media/og.png">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../../shared/mobile.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="modal">
+  <canvas id="view" aria-label="Glint lake"></canvas>
+  <div id="vignette"></div>
+  <div id="flash"></div>
+  <a id="home" class="corner" href="../../index.html">All games</a>
+
+  <header id="hud" hidden>
+    <div class="brand">glint <span>/ dusk</span></div>
+    <div class="meters">
+      <span>score <b id="score">0</b></span>
+      <span class="best-stat"><b id="best">BEST: —</b></span>
+      <span>skips <b id="skips">0</b></span>
+      <span>lilies <b id="lilies">0/9</b></span>
+      <span>lamp <b id="lamp">—</b></span>
+      <span>glide <span class="track"><span id="glideBar"></span></span></span>
+      <span class="beat">beat <span class="track beat-track"><span id="beatBar"></span></span></span>
+    </div>
+    <button id="muteBtn" class="ghost" type="button" aria-pressed="false">Sound</button>
+    <button id="pauseBtn" class="ghost" type="button" aria-pressed="false">Pause</button>
+  </header>
+
+  <section id="title" class="overlay">
+    <div class="card">
+      <p class="eyebrow">3D lake skip</p>
+      <h1>Glint</h1>
+      <p class="sub">The far lamp</p>
+      <p class="lead">Flick a flat stone across a dusk lake. Time each skip, kiss the lilies, ride the gold vein, and tag the far lamp before the glide dies.</p>
+      <ul class="howto">
+        <li><kbd>A</kbd> <kbd>D</kbd> or the arrows steer. Move the mouse, or drag the stick. The gold mark is where a perfect skip lands.</li>
+        <li><kbd>Space</kbd>, click, or Flick when the two rings meet. A chime marks the beat. Early or late and the skip comes up short.</li>
+        <li>The bright center is the vein. Lilies pay more. Dark reeds with a red ribbon snag the landing and bleed the glide.</li>
+        <li>The stone slips if you miss the beat. Reach the lamp while glide remains. A run is about a minute.</li>
+        <li><kbd>P</kbd> pauses. <kbd>R</kbd> starts over. <kbd>M</kbd> mutes.</li>
+      </ul>
+      <button id="start" type="button" disabled>Loading the lake…</button>
+      <p id="titleBest" class="best-line">BEST: —</p>
+      <p class="credit"><a href="https://thehivemindsolutions.com/games/glint/">Play free in the browser</a> · <a href="../../index.html">All games</a></p>
+    </div>
+  </section>
+
+  <p id="hint" class="hint hidden">Flick as the rings meet. The gold mark is a perfect landing.</p>
+  <p id="callout" class="callout hidden" aria-live="polite"></p>
+
+  <div id="touch">
+    <div id="stick" role="slider" aria-label="Steer" aria-valuemin="-1" aria-valuemax="1" aria-valuenow="0">
+      <div id="nub"></div>
+    </div>
+    <button id="flickBtn" type="button">Flick</button>
+  </div>
+
+  <section id="pause" class="overlay hidden">
+    <div class="card">
+      <p class="eyebrow">paused</p>
+      <h1>Stone still</h1>
+      <p class="lead">The lake holds the ripple. Resume the crossing, or start again from the dock.</p>
+      <div class="pause-actions">
+        <button id="resume" type="button">Resume</button>
+        <button id="restart" class="ghost" type="button">Restart</button>
+        <a href="../../index.html">All games</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="end" class="overlay hidden">
+    <div class="card">
+      <p class="eyebrow" id="endKicker">lamp</p>
+      <h1 id="endTitle">The lamp takes it</h1>
+      <p class="lead" id="endText"></p>
+      <p class="record hidden" id="endRecord">NEW HIGH SCORE!</p>
+      <p class="scoreline" id="endScore"></p>
+      <button id="retry" type="button">Skip again</button>
+      <p class="credit"><a href="../../index.html">All games</a></p>
+    </div>
+  </section>
+
+  <p id="fail" class="fail hidden">This browser has no WebGL context, so Glint cannot start. <a href="../../index.html">All games</a></p>
+
+  <script src="../shared/highscore.js"></script>
+  <script src="../../shared/mobile.js"></script>
+  <script src="../../shared/vendor/three.min.js"></script>
+  <script src="../../shared/bloom.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

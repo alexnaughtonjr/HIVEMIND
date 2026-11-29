@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="Glint poster">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f6d7b0"/>
+      <stop offset="0.45" stop-color="#f3b06a"/>
+      <stop offset="1" stop-color="#e07a3a"/>
+    </linearGradient>
+    <linearGradient id="lake" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e7a15a"/>
+      <stop offset="0.35" stop-color="#1f7a78"/>
+      <stop offset="1" stop-color="#0e3a42"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#sky)"/>
+  <circle cx="470" cy="118" r="36" fill="#ffe1a8"/>
+  <circle cx="470" cy="118" r="70" fill="#ffe1a8" opacity="0.35"/>
+  <path d="M0 168 C140 150 220 190 320 176 C440 158 520 188 640 164 L640 360 L0 360 Z" fill="url(#lake)"/>
+  <path d="M300 176 H340 L330 250 H310 Z" fill="#e3b341" opacity="0.55"/>
+  <ellipse cx="250" cy="230" rx="28" ry="10" fill="#2f6b45"/>
+  <circle cx="250" cy="226" r="5" fill="#fff1d6"/>
+  <ellipse cx="214" cy="250" rx="22" ry="8" fill="#1e3a28"/>
+  <rect x="206" y="214" width="4" height="36" fill="#3a2218"/>
+  <rect x="198" y="214" width="16" height="8" fill="#c4483a"/>
+  <ellipse cx="330" cy="268" rx="16" ry="5" fill="#d7c4a8"/>
+  <circle cx="470" cy="150" r="6" fill="#ffb15a"/>
+  <rect x="467" y="156" width="6" height="28" fill="#5a3a28"/>
+  <text x="36" y="48" fill="#3a2418" font-family="ui-monospace,monospace" font-size="22">glint</text>
+</svg>
