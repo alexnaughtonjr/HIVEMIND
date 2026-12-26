@@ -1,6 +1,5 @@
 const $ = (id) => document.getElementById(id);
 const SLUG = "midnight";
-const PLAY_URL = "https://raw.githack.com/alexnaughtonjr/HIVEMIND/main/games/midnight/index.html";
 
 const QUERY = new URLSearchParams(location.search);
 const CAPTURE = QUERY.has("capture");
@@ -72,7 +71,7 @@ function showFail(message) {
   $("title").classList.add("hidden");
   const fail = $("fail");
   fail.classList.remove("hidden");
-  fail.innerHTML = `${message} <a href="../../index.html">All games</a>`;
+  fail.textContent = message;
 }
 
 function hasWebGL() {
@@ -1083,7 +1082,7 @@ function boot() {
     $("endScore").textContent = comma(state.score);
     $("endStats").textContent = state.lit + " lanterns · longest chain ×" + state.bestChain + (state.best == null ? "" : " · best " + comma(state.best));
     const text = "I lit " + state.lit + " lanterns in the last minute of the year. Longest chain ×" + state.bestChain + ", score " + comma(state.score) + ". Beat that 🎆";
-    $("share").href = "https://x.com/intent/post?text=" + encodeURIComponent(text) + "&url=" + encodeURIComponent(PLAY_URL);
+    $("share").href = "https://x.com/intent/post?text=" + encodeURIComponent(text) + "&url=" + encodeURIComponent(location.origin + location.pathname);
     $("end").classList.remove("hidden");
     $("hud").hidden = true;
     $("callout").classList.add("hidden");

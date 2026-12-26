@@ -107,7 +107,8 @@ a:focus-visible {
 
 .overlay.low { background: rgba(5, 8, 20, 0.12); }
 
-.hidden { display: none !important; }
+.hidden,
+.standalone .all-games { display: none !important; }
 
 .card {
   width: min(520px, 100%);

@@ -12,21 +12,23 @@
   <meta property="og:title" content="Midnight">
   <meta property="og:description" content="You have the last minute of the year. Tap the sky to launch fireworks, set off chains of lanterns, and light up the harbor before midnight.">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://raw.githack.com/alexnaughtonjr/HIVEMIND/main/games/midnight/index.html">
-  <meta property="og:image" content="https://raw.githubusercontent.com/alexnaughtonjr/HIVEMIND/main/games/midnight/media/og.png">
+  <meta property="og:image" content="/og.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Midnight">
   <meta name="twitter:description" content="You have the last minute of the year. Tap the sky to launch fireworks, set off chains of lanterns, and light up the harbor before midnight.">
-  <meta name="twitter:image" content="https://raw.githubusercontent.com/alexnaughtonjr/HIVEMIND/main/games/midnight/media/og.png">
+  <meta name="twitter:image" content="/og.jpg">
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="../../shared/mobile.css">
+  <link rel="stylesheet" href="vendor/mobile.css">
   <link rel="stylesheet" href="style.css">
 </head>
 <body class="modal">
   <canvas id="view" aria-label="Midnight harbor sky"></canvas>
   <div id="vignette"></div>
   <div id="pops" aria-hidden="true"></div>
-  <a id="home" class="corner" href="../../index.html">All games</a>
+  <a id="home" class="corner all-games" href="../../index.html">All games</a>
 
   <header id="hud" hidden>
     <div class="clock" id="clock" role="timer" aria-label="Time">11:59:00</div>
@@ -54,7 +56,7 @@
       </ul>
       <button id="start" type="button" disabled>Loading the harbor…</button>
       <p id="titleBest" class="best-line">BEST: —</p>
-      <p class="credit"><kbd>Arrows</kbd> + <kbd>Space</kbd> also aim and fire. <a href="../../index.html">All games</a></p>
+      <p class="credit"><kbd>Arrows</kbd> + <kbd>Space</kbd> also aim and fire. <a class="all-games" href="../../index.html">All games</a></p>
     </div>
   </section>
 
@@ -70,7 +72,7 @@
       <div class="pause-actions">
         <button id="resume" type="button">Resume</button>
         <button id="restart" class="ghost" type="button">Restart</button>
-        <a href="../../index.html">All games</a>
+        <a class="all-games" href="../../index.html">All games</a>
       </div>
     </div>
   </section>
@@ -86,16 +88,19 @@
         <button id="retry" type="button">Play again</button>
         <a id="share" class="share" target="_blank" rel="noopener">Post score on X</a>
       </div>
-      <p class="credit"><a href="../../index.html">All games</a></p>
+      <p class="credit"><a class="all-games" href="../../index.html">All games</a></p>
     </div>
   </section>
 
-  <p id="fail" class="fail hidden">This browser has no WebGL context, so Midnight cannot start. <a href="../../index.html">All games</a></p>
+  <p id="fail" class="fail hidden">This browser has no WebGL context, so Midnight cannot start. <a class="all-games" href="../../index.html">All games</a></p>
 
-  <script src="../shared/highscore.js"></script>
-  <script src="../../shared/mobile.js"></script>
-  <script src="../../shared/vendor/three.min.js"></script>
-  <script src="../../shared/bloom.js"></script>
+  <script>
+    if (!location.pathname.includes("/games/midnight/")) document.documentElement.classList.add("standalone");
+  </script>
+  <script src="vendor/highscore.js"></script>
+  <script src="vendor/mobile.js"></script>
+  <script src="vendor/three.min.js"></script>
+  <script src="vendor/bloom.js"></script>
   <script src="game.js"></script>
 </body>
 </html>

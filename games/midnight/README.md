@@ -10,7 +10,7 @@ Free, no install.
 
 ## Play
 
-WebGL is required. Three.js is the shared copy at `../../shared/vendor/three.min.js`. Bloom comes from `../../shared/bloom.js`. Nothing is loaded from a CDN, and there is no build step.
+WebGL is required. This folder runs on its own, so it can be hosted by itself: `vendor/` holds copies of Three.js, the bloom pass, and the mobile and high score helpers from `../../shared` and `../shared`. Nothing is loaded from a CDN, and there is no build step.
 
 ### Run locally (optional)
 
