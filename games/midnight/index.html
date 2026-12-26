@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en" class="play">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#070b18">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="description" content="You have the last minute of the year. Tap the sky to launch fireworks, set off chains of lanterns, and light up the harbor before midnight.">
+  <title>Midnight</title>
+  <meta property="og:title" content="Midnight">
+  <meta property="og:description" content="You have the last minute of the year. Tap the sky to launch fireworks, set off chains of lanterns, and light up the harbor before midnight.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://raw.githack.com/alexnaughtonjr/HIVEMIND/main/games/midnight/index.html">
+  <meta property="og:image" content="https://raw.githubusercontent.com/alexnaughtonjr/HIVEMIND/main/games/midnight/media/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Midnight">
+  <meta name="twitter:description" content="You have the last minute of the year. Tap the sky to launch fireworks, set off chains of lanterns, and light up the harbor before midnight.">
+  <meta name="twitter:image" content="https://raw.githubusercontent.com/alexnaughtonjr/HIVEMIND/main/games/midnight/media/og.png">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../../shared/mobile.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="modal">
+  <canvas id="view" aria-label="Midnight harbor sky"></canvas>
+  <div id="vignette"></div>
+  <div id="pops" aria-hidden="true"></div>
+  <a id="home" class="corner" href="../../index.html">All games</a>
+
+  <header id="hud" hidden>
+    <div class="clock" id="clock" role="timer" aria-label="Time">11:59:00</div>
+    <div class="meters">
+      <span>score <b id="score">0</b></span>
+      <span class="best-stat"><b id="best">BEST: —</b></span>
+      <span class="shells" id="shells" role="img" aria-label="Shells ready"><i></i><i></i><i></i></span>
+      <span>cheer <span class="track"><span id="cheerBar"></span></span></span>
+    </div>
+    <button id="muteBtn" class="ghost" type="button" aria-pressed="false">Sound</button>
+    <button id="pauseBtn" class="ghost" type="button">Pause</button>
+  </header>
+
+  <section id="title" class="overlay">
+    <div class="card">
+      <p class="eyebrow">New Year's Eve, 11:59 PM</p>
+      <h1>Midnight</h1>
+      <p class="sub">One minute. One sky.</p>
+      <p class="lead">You run the fireworks barge for the last minute of the year. Every lantern your burst touches goes up too, and sets off its neighbors.</p>
+      <ul class="howto">
+        <li><b>Tap the sky</b> to launch a shell there. It takes a moment to climb, so lead the lanterns.</li>
+        <li>You hold three shells. Wait for a flock: each lantern in a chain pays more, up to ×10.</li>
+        <li><b class="gold">Gold</b> bursts wide. <b class="violet">Violet</b> throws sparks. Fill the cheer meter for a giant shell.</li>
+        <li>In the final ten seconds shells are free. Hold and drag.</li>
+      </ul>
+      <button id="start" type="button" disabled>Loading the harbor…</button>
+      <p id="titleBest" class="best-line">BEST: —</p>
+      <p class="credit"><kbd>Arrows</kbd> + <kbd>Space</kbd> also aim and fire. <a href="../../index.html">All games</a></p>
+    </div>
+  </section>
+
+  <p id="hint" class="hint hidden">Tap where the lanterns bunch up</p>
+  <p id="callout" class="callout hidden" aria-live="polite"></p>
+  <p id="count" class="count" aria-hidden="true"></p>
+
+  <section id="pause" class="overlay hidden">
+    <div class="card">
+      <p class="eyebrow">paused</p>
+      <h1>Hold the year</h1>
+      <p class="lead">The clock has stopped. The harbor will wait.</p>
+      <div class="pause-actions">
+        <button id="resume" type="button">Resume</button>
+        <button id="restart" class="ghost" type="button">Restart</button>
+        <a href="../../index.html">All games</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="end" class="overlay low hidden">
+    <div class="card">
+      <p class="eyebrow" id="endKicker">12:00 AM</p>
+      <h1 id="endTitle">Happy New Year</h1>
+      <p class="record hidden" id="endRecord">NEW HIGH SCORE!</p>
+      <p class="bigscore" id="endScore">0</p>
+      <p class="scoreline" id="endStats"></p>
+      <div class="pause-actions">
+        <button id="retry" type="button">Play again</button>
+        <a id="share" class="share" target="_blank" rel="noopener">Post score on X</a>
+      </div>
+      <p class="credit"><a href="../../index.html">All games</a></p>
+    </div>
+  </section>
+
+  <p id="fail" class="fail hidden">This browser has no WebGL context, so Midnight cannot start. <a href="../../index.html">All games</a></p>
+
+  <script src="../shared/highscore.js"></script>
+  <script src="../../shared/mobile.js"></script>
+  <script src="../../shared/vendor/three.min.js"></script>
+  <script src="../../shared/bloom.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
