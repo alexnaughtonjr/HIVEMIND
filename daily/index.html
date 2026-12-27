@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1b0f3b">
+  <meta name="description" content="A new free meme game every day. No install, no sign-up.">
+  <title>Daily Meme Games</title>
+  <meta property="og:title" content="Daily Meme Games">
+  <meta property="og:description" content="A new free meme game every day. No install, no sign-up.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="/og.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛋️</text></svg>">
+  <style>
+    @font-face { font-family: "Fredoka"; src: url("what-day-is-it/vendor/fredoka.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
+    * { box-sizing: border-box; margin: 0; }
+    body {
+      min-height: 100vh; color: #fff7e8; font: 500 18px/1.45 "Fredoka", ui-rounded, system-ui, sans-serif;
+      background: #1b0f3b radial-gradient(90vw 70vh at 80% 0%, #5a1a78, transparent) no-repeat;
+      padding: calc(6vh + env(safe-area-inset-top)) 20px 8vh;
+    }
+    main { max-width: 860px; margin: 0 auto; }
+    h1 { font-size: clamp(44px, 9vw, 92px); line-height: .92; letter-spacing: -.02em; text-shadow: 0 .045em 0 #ff5f7e, 0 .09em 0 #7a3cff; }
+    header p { margin: 22px 0 34px; font-size: 21px; color: #d9cdf5; }
+    .game { display: block; color: inherit; text-decoration: none; border-radius: 26px; overflow: hidden; background: #2c1759; }
+    .game + .game { margin-top: 24px; }
+    .game img { display: block; width: 100%; height: auto; }
+    .game div { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; justify-content: space-between; padding: 20px 24px 24px; }
+    .game p { flex: 1 1 280px; }
+    .game time { display: block; color: #9df5e0; font-weight: 700; }
+    .play { background: #ffd76a; color: #2a1454; font-weight: 700; font-size: 21px; padding: 13px 30px; border-radius: 999px; }
+    .game:focus-visible { outline: 4px solid #9df5e0; outline-offset: 4px; }
+    footer { margin-top: 36px; color: #d9cdf5; }
+    footer a { color: inherit; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Daily<br>Meme Games</h1>
+      <p>A new one every day. Free, no install.</p>
+    </header>
+
+    <a class="game" href="what-day-is-it/index.html">
+      <img src="what-day-is-it/og.jpg" width="1200" height="630" alt="What Day Is It? A person asleep on a couch flying through space with a cat">
+      <div>
+        <p><time datetime="2026-12-27">December 27 (we think)</time>You're asleep on a flying couch. Grab leftovers, dodge responsibilities.</p>
+        <span class="play">Play</span>
+      </div>
+    </a>
+
+    <footer>Made by <a href="https://x.com/alexnaughtonjr">@alexnaughtonjr</a></footer>
+  </main>
+</body>
+</html>
