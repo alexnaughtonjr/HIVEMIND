@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#1b0f3b">
+  <meta name="description" content="It's the week between Christmas and New Year. You are asleep on a flying couch. Grab leftovers, dodge responsibilities, and never find out what day it is.">
+  <title>What Day Is It?</title>
+  <meta property="og:title" content="What Day Is It?">
+  <meta property="og:description" content="You're asleep on a flying couch. Grab leftovers. Dodge responsibilities.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="/what-day-is-it/og.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛋️</text></svg>">
+  <link rel="preload" href="vendor/fredoka.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="view" aria-label="A person asleep on a couch flying through space"></canvas>
+  <div id="pops" aria-hidden="true"></div>
+
+  <header id="hud" hidden>
+    <div class="left">
+      <b id="score">0</b>
+      <span id="combo"></span>
+    </div>
+    <div class="mid">
+      <div id="day">DEC 26</div>
+      <div class="bar"><i id="bar"></i></div>
+    </div>
+    <div class="right">
+      <span id="blankets" role="img" aria-label="Blankets left"><i></i><i></i><i></i></span>
+      <button id="mute" type="button" aria-label="Sound" aria-pressed="true">♪</button>
+      <button id="pauseBtn" type="button" aria-label="Pause">II</button>
+    </div>
+  </header>
+
+  <section id="title" class="screen">
+    <p id="dare" class="dare" hidden></p>
+    <h1>What day<br>is it?</h1>
+    <p class="lead">It's <em>that</em> week. Stay asleep.<br>Grab leftovers. Dodge responsibilities.</p>
+    <button id="start" class="big" type="button" disabled>Fluffing pillows…</button>
+    <p class="small"><span class="touch">Drag to steer the couch</span><span class="mouse">Mouse or arrow keys steer the couch</span></p>
+  </section>
+
+  <section id="paused" class="screen" hidden>
+    <h2>Snoozed</h2>
+    <button id="resume" class="big" type="button">Five more minutes</button>
+  </section>
+
+  <section id="quiz" class="screen" hidden>
+    <p class="kicker" id="quizKicker">Final question</p>
+    <h2>What day is it?</h2>
+    <div id="answers"></div>
+  </section>
+
+  <section id="end" class="screen" hidden>
+    <p class="kicker" id="verdict"></p>
+    <p class="tag">You are</p>
+    <h2 id="rank"></h2>
+    <p id="final"></p>
+    <p id="stats"></p>
+    <p id="versus"></p>
+    <div class="row">
+      <button id="again" class="big" type="button">Back to sleep</button>
+      <button id="dareBtn" type="button">Dare a friend</button>
+      <a id="post" target="_blank" rel="noopener">Post on X</a>
+    </div>
+    <p class="small"><a href="../index.html">More daily games</a></p>
+  </section>
+
+  <p id="fail" class="screen" hidden>This browser can't open the couch dimension (no WebGL). Try another browser.</p>
+
+  <script src="vendor/three.min.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
