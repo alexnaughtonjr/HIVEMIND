@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#cfe6f5">
+  <meta name="description" content="It's your first day back after the holidays and your brain is offline. Walk to work by moving one leg at a time.">
+  <title>First Day Back</title>
+  <meta property="og:title" content="First Day Back">
+  <meta property="og:description" content="Your brain forgot how legs work. Walk to the office before 9:00.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="/first-day-back/og.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦵</text></svg>">
+  <link rel="preload" href="vendor/fredoka.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="view" aria-label="A wobbly person walking toward the office"></canvas>
+  <div id="flash" aria-hidden="true"></div>
+
+  <header id="hud" hidden>
+    <div class="stat"><b id="steps">0</b><span>steps</span></div>
+    <div class="clock"><b id="clock">8:41:00</b><span>work starts at 9:00</span></div>
+    <div class="right">
+      <div class="stat"><b id="falls">0</b><span>faceplants</span></div>
+      <button id="mute" type="button" aria-pressed="true" aria-label="Sound">♪</button>
+    </div>
+  </header>
+
+  <div id="pads" hidden>
+    <button type="button" data-leg="L" aria-label="Move left leg"><small>tap</small>L</button>
+    <button type="button" data-leg="R" aria-label="Move right leg"><small>or D</small>R</button>
+  </div>
+
+  <section id="title" class="screen">
+    <p id="dare" class="dare" hidden></p>
+    <p class="kicker">Monday, December 28</p>
+    <h1>First Day<br>Back</h1>
+    <p class="lead">After two weeks of pajamas, your brain forgot how legs work.<br>Get to the office before 9:00.</p>
+    <button id="start" class="big" type="button" disabled>Finding your keys…</button>
+    <p class="small"><span class="touch">Tap the left and right halves of the screen, one leg at a time</span><span class="mouse">Press A or the left arrow for the left leg, D or the right arrow for the right</span></p>
+  </section>
+
+  <section id="end" class="screen" hidden>
+    <p class="kicker" id="arrive"></p>
+    <h2 id="rank"></h2>
+    <p id="stats"></p>
+    <p id="versus"></p>
+    <div class="row">
+      <button id="again" class="big" type="button">Try again</button>
+      <button id="dareBtn" type="button">Dare a friend</button>
+      <a id="post" target="_blank" rel="noopener">Post on X</a>
+    </div>
+    <p class="small"><a href="../index.html">More daily games</a></p>
+  </section>
+
+  <script src="vendor/three.min.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
