@@ -3,90 +3,78 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Axon Review · simulate and review implanted BCI exams</title>
-<meta name="description" content="Axon Review is a browser bench for implanted brain-computer interface teams. Simulate each exam type, review the array session, and export a run report.">
+<title>Axon Review · session review for implanted BCI research</title>
+<meta name="description" content="Axon Review is a session review bench for implanted brain-computer interface research. Evaluate it on simulated calibration, cursor, and click sessions.">
 <meta property="og:title" content="Axon Review">
-<meta property="og:description" content="Simulate BCI exams and review the array session. Independent software. Not a medical device.">
+<meta property="og:description" content="Review a simulated BCI session: channel yield, cues, decode, and a session report.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://raw.githack.com/alexnaughtonjr/HIVEMIND/main/bci/">
 <meta property="og:image" content="https://raw.githubusercontent.com/alexnaughtonjr/HIVEMIND/main/shared/og/axon.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Axon Review">
-<meta name="twitter:description" content="Simulate BCI exams and review the array session.">
+<meta name="twitter:description" content="Review a simulated BCI session and export the report.">
 <meta name="twitter:image" content="https://raw.githubusercontent.com/alexnaughtonjr/HIVEMIND/main/shared/og/axon.png">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../shared/theme.css">
 <link rel="stylesheet" href="style.css">
 </head>
 <body class="axon">
+<header class="sitehead">
+  <a class="brand" href="./">Axon Review</a>
+  <nav>
+    <a href="pitch.html">Pitch brief</a>
+    <a class="btn primary" href="bench.html">Open the bench</a>
+  </nav>
+</header>
 <div class="wrap product">
   <section class="hero axon-hero">
-    <span class="pill">software for implanted BCI teams</span>
-    <h1>Simulate the exam.<br>Review the array.</h1>
-    <p class="lead">Axon Review is a bench for teams building implanted brain-computer interfaces. Each exam type has its own simulation. A finished run opens as a review session: spike raster, field traces, channel map, and a sample decode.</p>
+    <p class="eyebrow">Session review for implanted BCI research</p>
+    <h1>After the task,<br>review the session.</h1>
+    <p class="lead">Axon Review is a bench for the hour after a calibration, cursor, or click session. A reviewer checks channel yield, compares each cue with the decode, and leaves with a session report.</p>
     <div class="hero-actions">
-      <a class="btn primary big" href="bench.html">Open the bench</a>
-      <a class="btn big" href="#license">License the bench</a>
+      <a class="btn primary big" href="bench.html">Run the evaluation demo</a>
+      <a class="btn big" href="pitch.html">Read the pitch brief</a>
     </div>
-    <div class="cta-row" id="share"></div>
   </section>
 
-  <h2>Exam simulations</h2>
-  <p class="muted">Pick an exam on the bench and run it. The simulation uses a 64-channel sample array. It is not a recording from a person or an implant.</p>
-  <div class="exam-grid" id="exams"></div>
-
-  <h2>What a team uses it for</h2>
+  <h2>The job it is for</h2>
   <div class="grid g3">
-    <div class="card"><b>Exam rehearsal</b><p class="muted">Walk a protocol before hardware time: array check, baseline, attempted reach, cursor control, click decode, and calibration.</p></div>
-    <div class="card"><b>Session review</b><p class="muted">Scrub the raster, change gain, measure an interval, mark a trial, and compare the sample decode with the cue.</p></div>
-    <div class="card"><b>Run report</b><p class="muted">Export a text report of cues, sample predictions, and quiet channels. Notes stay in the browser that ran the exam.</p></div>
+    <div class="card"><b>Channel yield</b><p class="muted">See which sample channels are quiet before a longer review. A drop in usable channels changes how a session should be read.</p></div>
+    <div class="card"><b>Task review</b><p class="muted">Walk calibration, a cursor grid, and left, right, and middle clicks. Each cue stays next to the sample decode.</p></div>
+    <div class="card"><b>Session report</b><p class="muted">Export or print hits, misses, quiet channels, and simulated cursor throughput. Notes stay in the browser that ran the demo.</p></div>
   </div>
 
-  <h2 id="license">Team license</h2>
-  <div class="price-row">
+  <h2>Ten-minute evaluation</h2>
+  <ol class="steps">
+    <li>Open the bench and run Array check. Confirm two sample channels are marked quiet.</li>
+    <li>Run Decoder calibration, then Cursor grid. Open the finished run and read the trial list.</li>
+    <li>Run Click decode. Check left, right, and middle cues against the sample decode.</li>
+    <li>Export the session report. That file is the artifact a reviewer would keep.</li>
+  </ol>
+
+  <h2>What this evaluation build is</h2>
+  <div class="grid g2">
     <div class="card">
-      <span class="pill">evaluation</span>
-      <b class="amt">Talk first</b>
-      <p class="muted">Open the bench, run every exam simulation, and decide whether the review flow fits the team.</p>
+      <b>Included now</b>
+      <p class="muted">Simulated 64-channel sessions, six exam types, raster and field review, channel map, sample decode, and a session report. Enough to judge the review flow.</p>
     </div>
     <div class="card">
-      <span class="pill blue">team license</span>
-      <b class="amt">Scoped quote</b>
-      <p class="muted">A license covers the review bench for one team. Scope, seats, and term are agreed in writing before any payment.</p>
-    </div>
-    <div class="card">
-      <span class="pill green">how to buy</span>
-      <b class="amt">DM, then pay</b>
-      <p class="muted">Message <a href="https://x.com/alexnaughtonjr">@alexnaughtonjr</a>. Nothing is charged on this page. Pay only after the scope is confirmed.</p>
-      <p style="margin-top:12px"><a class="btn primary" href="https://x.com/alexnaughtonjr">Start a license conversation</a></p>
+      <b>Not included</b>
+      <p class="muted">No implant connection, no participant records, no clinical scoring, and no claim about any device. A later build would read a team's own session export, if they want that.</p>
     </div>
   </div>
 
-  <p class="warn">Axon Review is independent software by Alexander Haislip. It is not affiliated with Neuralink or any other implant manufacturer. Simulations are generated in the browser. This is not a medical device, not a diagnosis, and not for controlling an implant.</p>
+  <h2>The ask</h2>
+  <div class="card">
+    <p>A 20-minute working session. Your team runs the demo, marks what a reviewer still cannot see, and decides whether a private evaluation on your own export format is worth scoping.</p>
+    <p class="muted">Nothing is charged on this page. Scope comes before any payment. Contact <a href="https://x.com/alexnaughtonjr">@alexnaughtonjr</a>.</p>
+    <p style="margin-top:14px"><a class="btn primary" href="pitch.html">Open the pitch brief</a></p>
+  </div>
 
-  <h2>Build notes</h2>
-  <div id="stats"></div>
+  <p class="warn">Axon Review is independent software by Alexander Haislip. It is not affiliated with Neuralink or any other implant manufacturer. The sessions in this demo are simulated. This is not a medical device, not a diagnosis, and not for controlling an implant.</p>
 </div>
+<footer class="sitefoot">Independent evaluation software. Simulated sessions only.</footer>
 <script src="../shared/lab.js"></script>
-<script src="signals.js"></script>
-<script>
-Lab.chrome({id:'axon', name:'Axon Review', icon:'◉', tag:'product', home:'./', footnote:'Independent BCI review software. Simulated sessions only. Not a medical device.'});
-Lab.mountShare(document.getElementById('share'), {title:'Axon Review', text:'Simulate implanted BCI exams and review the array session.'});
-const grid = document.getElementById('exams');
-AxonSim.EXAMS.forEach((ex) => {
-  const card = document.createElement('article');
-  card.className = 'exam-card';
-  card.innerHTML = '<h3></h3><p></p>';
-  card.querySelector('h3').textContent = ex.name;
-  card.querySelector('p').textContent = ex.summary;
-  grid.append(card);
-});
-Lab.stats(document.getElementById('stats'), {
-  product: 'axon',
-  public: { mrr: 0, sponsors: 0, launched: '2026-12-29' },
-  local: [['Simulations run', 'sims'], ['Sessions reviewed', 'reviews'], ['Reports exported', 'exports']],
-  log: [['Dec 29', 'Product bench: six exam simulations, array review, and a run report.']]
-});
-</script>
+<script>Lab.track('axon', 'visits');</script>
 </body>
 </html>

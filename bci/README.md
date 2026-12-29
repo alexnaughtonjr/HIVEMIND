@@ -1,6 +1,6 @@
 # Axon Review
 
-A browser product for teams building implanted brain-computer interfaces. Run a simulated exam, review the array session, and export a run report.
+A session review bench for implanted brain-computer interface research. Run a simulated exam, review channel yield and the sample decode, and export a session report.
 
 This software is independent. It is not affiliated with Neuralink or any other device maker. The sessions are simulations. It is not a medical device and it does not connect to an implant.
 
@@ -10,24 +10,25 @@ This software is independent. It is not affiliated with Neuralink or any other d
 python3 -m http.server 8080
 ```
 
-- Product page: <http://localhost:8080/bci/>
-- Review bench: <http://localhost:8080/bci/bench.html>
+- Overview: <http://localhost:8080/bci/>
+- Pitch brief: <http://localhost:8080/bci/pitch.html>
+- Session bench: <http://localhost:8080/bci/bench.html>
 
-## Exam simulations
+The talk track is in [PITCH.md](PITCH.md).
 
-Each exam type can be run as its own simulation:
+## Evaluation demo
 
-| Exam | What the simulation does |
+| Exam | What the reviewer checks |
 |---|---|
-| Array check | Noise floor and a channel-health map, including two quiet sample channels |
-| Resting baseline | Spontaneous firing with no task cue |
-| Attempted reach | Direction cues with a sample tuning pattern across the array |
-| Cursor control | A decoded cursor moves toward targets |
-| Click decode | Go and no-go cues |
-| Decoder calibration | Repeated directions for a sample tuning map |
+| Array check | Noise floor and quiet channels |
+| Resting baseline | Spontaneous firing with no cue |
+| Attempted reach | Direction cue versus sample decode |
+| Decoder calibration | Repeated directions |
+| Cursor grid | Hits, misses, and simulated throughput |
+| Click decode | Left, right, and middle click cues |
 
-A finished run lands on the worklist. Review shows the spike raster, local-field traces, the array map, and the sample decode. Notes and run history stay in this browser.
+Simulated throughput is a demo figure. It is not a participant score.
 
-## License conversation
+## Evaluation ask
 
-The product page describes a team license. There is no checkout on the page. Agree on scope first, then arrange payment.
+A 20-minute working session. Nothing is charged on the page. Scope comes before any payment.

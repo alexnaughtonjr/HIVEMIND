@@ -28,17 +28,17 @@
     },
     {
       id: 'cursor',
-      name: 'Cursor control',
+      name: 'Cursor grid',
       minutes: 'about 22 s',
-      summary: 'Closed-loop simulation. Decoded intent moves a cursor onto targets.',
-      cues: ['acquire', 'hold', 'acquire', 'hold']
+      summary: 'Acquire targets on a grid. The report shows hits and a simulated throughput.',
+      cues: ['target 1', 'target 2', 'target 3', 'target 4', 'target 5', 'target 6']
     },
     {
       id: 'click',
       name: 'Click decode',
       minutes: 'about 18 s',
-      summary: 'Go and no-go cues. The sample decoder reports click or withhold.',
-      cues: ['go', 'no-go', 'go', 'go', 'no-go', 'go']
+      summary: 'Left, right, and middle click cues. The sample decoder reports the click it chose.',
+      cues: ['left click', 'right click', 'middle click', 'left click', 'right click', 'middle click']
     },
     {
       id: 'calibration',
@@ -106,10 +106,10 @@
       if (exam.id === 'array-check') rate = 4 + (i % 3);
       if (exam.id === 'baseline') rate = 10 + (i % 7);
       if (active && (exam.id === 'reach' || exam.id === 'calibration' || exam.id === 'cursor')) {
-        const dir = cue.cue === 'acquire' || cue.cue === 'hold' ? ['left', 'up', 'right', 'down'][cue.idx % 4] : cue.cue;
+        const dir = exam.id === 'cursor' ? ['left', 'up', 'right', 'down'][cue.idx % 4] : cue.cue;
         rate += 28 * (ch.tune[dir] || 0);
       }
-      if (active && exam.id === 'click' && cue.cue === 'go') rate += 22 * ch.tune.click;
+      if (active && exam.id === 'click') rate += 22 * ch.tune.click;
       if (exam.id === 'array-check' && (i === 11 || i === 46)) rate = 0.4; // two quiet sample channels
       rates[i] = rate;
     }
@@ -162,14 +162,17 @@
       const intended = ev.cue;
       let predicted = intended;
       let ok = true;
+      let acquireS = null;
       if (exam.id === 'click') {
-        predicted = rng() > 0.12 ? intended : (intended === 'go' ? 'no-go' : 'go');
+        const clicks = ['left click', 'right click', 'middle click'];
+        predicted = rng() > 0.12 ? intended : clicks[(clicks.indexOf(intended) + 1) % 3];
         ok = predicted === intended;
       } else if (exam.id === 'reach' || exam.id === 'calibration') {
         const dirs = ['left', 'right', 'up', 'down'];
         predicted = rng() > 0.14 ? intended : dirs[(dirs.indexOf(intended) + 1) % 4];
         ok = predicted === intended;
       } else if (exam.id === 'cursor') {
+        acquireS = 0.72 + rng() * 0.85;
         predicted = rng() > 0.1 ? 'hit' : 'miss';
         ok = predicted === 'hit';
       } else if (exam.id === 'array-check') {
@@ -177,7 +180,7 @@
       } else {
         predicted = 'stable';
       }
-      decode.push({ t: ev.t + 1.1, intended, predicted, ok, score: ok ? 0.82 + rng() * 0.15 : 0.42 + rng() * 0.2 });
+      decode.push({ t: ev.t + 1.1, intended, predicted, ok, acquireS, score: ok ? 0.82 + rng() * 0.15 : 0.42 + rng() * 0.2 });
     });
 
     const health = CHANNELS.map((ch) => {
@@ -201,8 +204,19 @@
       decode,
       health,
       hits: decode.filter((d) => d.ok).length,
-      trials: decode.length
+      trials: decode.length,
+      quiet: health.filter((h) => h.status !== 'ok').length,
+      sampleBps: sampleThroughput(exam.id, decode)
     };
+  }
+
+  function sampleThroughput(examId, decode) {
+    if (examId !== 'cursor') return null;
+    const hits = decode.filter((d) => d.ok && d.acquireS);
+    if (!hits.length) return 0;
+    const mean = hits.reduce((sum, d) => sum + d.acquireS, 0) / hits.length;
+    // Simulated grid throughput only. Not a participant score.
+    return Math.log2(8) / mean;
   }
 
   function liveSample(examId, seed, t) {

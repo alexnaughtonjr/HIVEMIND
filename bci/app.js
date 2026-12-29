@@ -147,7 +147,7 @@
     ctx.fillText(String(cue), 16, h - 20);
 
     if (state.examId === 'cursor') {
-      const targets = [[0.25, 0.35], [0.75, 0.35], [0.75, 0.7], [0.25, 0.7]];
+      const targets = [[0.22, 0.32], [0.5, 0.28], [0.78, 0.32], [0.78, 0.68], [0.5, 0.72], [0.22, 0.68]];
       const idx = live && live.cue ? live.cue.idx % 4 : 0;
       targets.forEach((p, i) => {
         ctx.beginPath();
@@ -168,7 +168,7 @@
     } else if (live && live.cue && live.active) {
       const dir = { left: [-1, 0], right: [1, 0], up: [0, -1], down: [0, 1], go: [0, 0], 'no-go': [0, 0] }[live.cue.cue];
       if (dir) {
-        ctx.strokeStyle = live.cue.cue === 'no-go' ? '#cb0000' : '#ffffff';
+        ctx.strokeStyle = '#ffffff';
         ctx.lineWidth = 3;
         ctx.beginPath();
         ctx.moveTo(cx, cy);
@@ -327,6 +327,8 @@
       ['Duration', s.duration.toFixed(1) + ' s'],
       ['Channels', String(AxonSim.N)],
       ['Sample decode', s.hits + ' / ' + s.trials],
+      ['Quiet channels', String(s.quiet == null ? s.health.filter((h) => h.status !== 'ok').length : s.quiet)],
+      ['Sample throughput', s.sampleBps == null ? '—' : s.sampleBps.toFixed(2) + ' bits/s'],
       ['Selected', AxonSim.CHANNELS[state.channel].id],
       ['Window', state.viewStart.toFixed(2) + '–' + (state.viewStart + state.viewSpan).toFixed(2) + ' s']
     ].forEach(([k, v]) => {
@@ -340,7 +342,7 @@
     $('trialList').innerHTML = '';
     s.decode.forEach((d) => {
       const li = document.createElement('li');
-      li.textContent = d.t.toFixed(1) + ' s · ' + d.intended + ' → ' + d.predicted + (d.ok ? '' : ' · miss');
+      li.textContent = d.t.toFixed(1) + ' s · ' + d.intended + ' → ' + d.predicted + (d.acquireS ? ' · ' + d.acquireS.toFixed(2) + ' s' : '') + (d.ok ? '' : ' · miss');
       $('trialList').append(li);
     });
     $('healthList').innerHTML = '';
@@ -424,6 +426,7 @@
     $('speed').onchange = () => { state.speed = Number($('speed').value); };
     $('gain').oninput = () => { state.gain = Number($('gain').value); if (!state.running) drawReview(); };
     $('exportBtn').onclick = exportReport;
+    if ($('printBtn')) $('printBtn').onclick = () => { if (!state.session) { Lab.toast('Review a run first'); return; } window.print(); };
     $('note').addEventListener('input', () => {
       if (!state.session) return;
       Lab.store.set('axon.note.' + state.session.examId + '.' + state.session.seed, $('note').value);
@@ -500,6 +503,7 @@
       'Duration: ' + s.duration.toFixed(1) + ' s',
       'Sample decode: ' + s.hits + ' / ' + s.trials,
       'Quiet channels: ' + s.health.filter((h) => h.status !== 'ok').map((h) => h.id).join(', '),
+      'Sample throughput: ' + (s.sampleBps == null ? 'not a cursor run' : s.sampleBps.toFixed(2) + ' bits/s, simulated'),
       '',
       'Trials:'
     ];
@@ -514,14 +518,7 @@
   }
 
   function boot() {
-    Lab.chrome({
-      id: 'axon',
-      name: 'Axon Review',
-      icon: '◉',
-      tag: 'product',
-      home: './',
-      footnote: 'Simulated array sessions only. Not affiliated with any implant maker. Not a medical device.'
-    });
+    Lab.track('axon', 'visits');
     loadRuns();
     renderExamList();
     renderRuns();
