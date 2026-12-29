@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Axon Review bench · simulate an exam and review the run</title>
+<meta name="description" content="Run a simulated BCI exam and review the sample array session. Independent software. Not a medical device.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../shared/theme.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="axon">
+<header class="sitehead">
+  <a class="brand" href="./">Axon Review</a>
+  <nav>
+    <a href="pitch.html">Pitch brief</a>
+    <a href="./">Overview</a>
+  </nav>
+</header>
+<div class="wrap bench-wrap">
+  <section class="hero axon-hero" style="padding:36px 20px 28px">
+    <h1 style="font-size:clamp(36px,5vw,56px)">Session bench</h1>
+    <p class="lead" style="margin:6px 0 0">Run a simulated exam, then review channel yield, cues, and the sample decode.</p>
+  </section>
+
+  <div class="bench">
+    <aside class="panel work">
+      <h2>Exam types</h2>
+      <div id="examList"></div>
+      <p class="small muted" id="examSummary" style="padding:0 12px 12px"></p>
+      <h2>Worklist</h2>
+      <div id="runList"></div>
+    </aside>
+
+    <section class="viewer">
+      <div class="toolbar">
+        <button class="btn primary" id="runBtn" type="button">Run simulation</button>
+        <label class="small muted">Speed
+          <select id="speed">
+            <option value="1">1×</option>
+            <option value="2">2×</option>
+            <option value="4">4×</option>
+          </select>
+        </label>
+        <button class="btn on" data-tool="pan" type="button">Pan</button>
+        <button class="btn" data-tool="measure" type="button">Measure</button>
+        <button class="btn" data-tool="annotate" type="button">Annotate</button>
+        <label class="small muted">Gain <input id="gain" type="range" min="0.4" max="3" step="0.1" value="1" style="width:110px"></label>
+        <button class="btn" id="exportBtn" type="button">Export report</button>
+        <button class="btn" id="printBtn" type="button">Print report</button>
+      </div>
+      <div class="hudline">
+        <span class="chip" id="cueRead">Exam</span>
+        <span class="chip" id="clock">idle</span>
+      </div>
+      <div class="task">
+        <canvas id="taskCanvas"></canvas>
+        <canvas id="arrayCanvas"></canvas>
+      </div>
+      <canvas id="raster"></canvas>
+      <canvas id="lfp"></canvas>
+      <p class="small muted">During review, drag the raster to pan, use the wheel to zoom time, and click a channel on the array. Measure takes two clicks.</p>
+    </section>
+
+    <aside class="panel side">
+      <h2>Run</h2>
+      <div class="block" id="meta"></div>
+      <h2>Sample decode</h2>
+      <div class="block"><ul id="trialList"></ul></div>
+      <h2>Channel health</h2>
+      <div class="block"><ul id="healthList"></ul></div>
+      <h2>Marks</h2>
+      <div class="block">
+        <label for="markText">Annotation</label>
+        <input id="markText" maxlength="40" placeholder="e.g. late reach">
+        <ul id="markList"></ul>
+      </div>
+      <h2>Notes</h2>
+      <div class="block"><textarea class="note" id="note" maxlength="800" placeholder="Notes stay in this browser."></textarea></div>
+    </aside>
+  </div>
+
+  <p class="warn">Simulated 64-channel array sessions for product evaluation. Not recorded from a person or an implant. Axon Review is independent and not affiliated with Neuralink or any other device maker. Not a medical device.</p>
+</div>
+<script src="../shared/lab.js"></script>
+<script src="signals.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,180 @@
+/* Axon Review look: black and white, light type, pill controls.
+   Independent product styling. Not Neuralink's logo, name, or typeface. */
+body.axon {
+  --bg: #ffffff;
+  --panel: #ffffff;
+  --panel2: #f5f5f5;
+  --border: #d9d9d9;
+  --text: #000000;
+  --muted: #555555;
+  --sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --mono: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  background: #fff;
+  color: #000;
+  font-family: var(--sans);
+  font-weight: 400;
+}
+body.axon h1, body.axon h2, body.axon h3, body.axon .mono {
+  font-family: var(--sans);
+  font-weight: 300;
+  letter-spacing: -0.035em;
+}
+body.axon h1 { font-size: clamp(40px, 7vw, 76px); line-height: 0.98; font-weight: 300; }
+body.axon h2 { font-size: clamp(26px, 3vw, 36px); font-weight: 300; margin: 2.2em 0 0.5em; }
+body.axon .panel h2 { font-size: 12px; font-weight: 400; letter-spacing: .08em; margin: 0; }
+body.axon a { color: #000; }
+body.axon .muted { color: #555; }
+body.axon .wrap { max-width: 1120px; }
+body.axon .wrap.bench-wrap { max-width: 1480px; }
+
+body.axon .topbar {
+  background: rgba(255,255,255,.92);
+  border-bottom: 1px solid #d9d9d9;
+  backdrop-filter: none;
+}
+body.axon .topbar .brand { font-family: var(--sans); font-weight: 400; letter-spacing: -0.03em; color: #000; }
+body.axon .topbar a.nav { color: #555; }
+body.axon .pill {
+  border-color: #d9d9d9;
+  color: #555;
+  border-radius: 999px;
+  font-family: var(--sans);
+}
+body.axon .pill.blue, body.axon .pill.green, body.axon .pill.orange { color: #000; border-color: #000; }
+
+body.axon .btn {
+  border-radius: 999px;
+  border: 1px solid #000;
+  background: #fff;
+  color: #000;
+  font-family: var(--sans);
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  transform: none;
+}
+body.axon .btn:hover { border-color: #000; background: #f5f5f5; transform: none; }
+body.axon .btn.primary { background: #000; border-color: #000; color: #fff; }
+body.axon .btn.primary:hover { background: #3b3b3b; border-color: #3b3b3b; }
+body.axon .btn.on { background: #000; color: #fff; border-color: #000; }
+body.axon .card, body.axon .exam-card, body.axon .panel, body.axon .toolbar {
+  background: #fff;
+  border: 1px solid #d9d9d9;
+  border-radius: 0;
+  box-shadow: none;
+}
+body.axon input, body.axon textarea, body.axon select {
+  background: #fff;
+  color: #000;
+  border: 1px solid #d9d9d9;
+  border-radius: 0;
+}
+body.axon footer.foot { border-top: 1px solid #d9d9d9; color: #555; background: #f5f5f5; }
+
+.axon-hero {
+  background: #000;
+  color: #fff;
+  margin: 0 -20px 8px;
+  padding: 72px 20px 56px;
+}
+.axon-hero h1, .axon-hero .lead, .axon-hero a { color: #fff; }
+.axon-hero .lead { color: #d9d9d9; max-width: 38rem; font-weight: 300; font-size: 20px; }
+.axon-hero .btn { background: transparent; color: #fff; border-color: #fff; }
+.axon-hero .btn:hover { background: rgba(255,255,255,.08); }
+body.axon .axon-hero a.btn.primary { background: #fff; color: #000; border-color: #fff; }
+body.axon .axon-hero a.btn.primary:hover { background: #ebebeb; color: #000; }
+.axon-hero a { text-decoration: underline; text-underline-offset: 3px; }
+.axon-hero a.btn { text-decoration: none; }
+.axon-hero .pill { color: #fff; border-color: #fff; }
+
+.sitehead {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding: 16px 24px; border-bottom: 1px solid #d9d9d9; background: #fff;
+}
+.sitehead .brand { color: #000; font-weight: 400; letter-spacing: -0.03em; text-decoration: none; }
+.sitehead nav { display: flex; align-items: center; gap: 16px; }
+.sitehead nav a { color: #555; text-decoration: none; }
+.sitefoot { padding: 28px 24px 40px; color: #555; font-size: 13px; border-top: 1px solid #d9d9d9; margin-top: 40px; }
+.eyebrow { margin: 0 0 12px; color: #d9d9d9; letter-spacing: .04em; }
+.brief .eyebrow { color: #555; }
+.steps { padding-left: 1.2em; }
+.steps li { margin: 8px 0; }
+.brief table { width: 100%; border-collapse: collapse; margin: 12px 0 8px; }
+.brief th, .brief td { text-align: left; padding: 10px 8px; border-bottom: 1px solid #d9d9d9; font-weight: 400; }
+.brief h1 { margin-top: 8px; }
+.wrap.product { max-width: 1120px; }
+.wrap.bench-wrap { padding-bottom: 28px; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+.exam-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+.exam-card { padding: 18px; }
+.exam-card h3 { margin: 0 0 8px; font-size: 22px; }
+.exam-card p { margin: 0; color: #555; font-size: 15px; }
+.price-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+.price-row .card b.amt { display: block; font-size: 32px; font-weight: 300; letter-spacing: -0.04em; margin: 8px 0; }
+
+.bench {
+  display: grid;
+  grid-template-columns: 250px minmax(0, 1fr) 280px;
+  gap: 12px;
+  margin-top: 12px;
+}
+.work, .side { overflow: auto; max-height: 860px; }
+.panel h2 { font-size: 12px; margin: 0; padding: 14px 14px 8px; color: #555; letter-spacing: .08em; text-transform: uppercase; font-weight: 400; }
+.exam, .run {
+  display: flex; flex-direction: column; gap: 2px;
+  width: calc(100% - 16px); margin: 0 8px 8px; text-align: left;
+  background: #fff; color: #000; border: 1px solid #d9d9d9;
+  border-radius: 0; padding: 10px 12px; cursor: pointer; font: inherit;
+}
+.exam.on, .run.on { border-color: #000; background: #f5f5f5; }
+.exam span, .run span { color: #555; font-size: 12px; }
+
+.viewer { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.toolbar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding: 8px; }
+.toolbar .btn, .side .btn { padding: 7px 12px; font-size: 13px; min-height: 36px; }
+
+.task { display: grid; grid-template-columns: 180px 1fr; gap: 8px; }
+#taskCanvas, #arrayCanvas, #raster, #lfp {
+  width: 100%; display: block; background: #000; border: 1px solid #000; border-radius: 0;
+}
+#taskCanvas { height: 180px; }
+#arrayCanvas { height: 180px; }
+#raster { height: 280px; }
+#lfp { height: 220px; }
+.hudline { display: flex; flex-wrap: wrap; gap: 8px; font-size: 12px; color: #555; }
+.chip { border: 1px solid #d9d9d9; border-radius: 999px; padding: 2px 8px; }
+
+.side .block { padding: 0 12px 12px; }
+.meta-row { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; padding: 6px 0; border-bottom: 1px solid #eee; }
+.meta-row span { color: #555; }
+.meta-row b { font-weight: 500; text-align: right; }
+.side ul { list-style: none; margin: 0; padding: 0; }
+.side li { font-size: 12px; padding: 6px 0; border-bottom: 1px solid #eee; }
+.note { min-height: 80px; resize: vertical; }
+.warn {
+  margin: 28px 0 0;
+  padding: 14px 0 0;
+  border-top: 1px solid #d9d9d9;
+  color: #555;
+  font-size: 13px;
+  background: transparent;
+}
+.stat b { color: #000; }
+.hidden { display: none !important; }
+
+@media (max-width: 1100px) {
+  .bench { display: flex; flex-direction: column; }
+  .viewer { order: -1; }
+  .task { grid-template-columns: 1fr; }
+  .work { max-height: 280px; }
+  .axon-hero { margin-left: -14px; margin-right: -14px; padding-left: 14px; padding-right: 14px; }
+}
+@media (max-width: 640px) {
+  .toolbar .btn { min-height: 44px; }
+  body.axon h1 { font-size: 42px; }
+  .sitehead { padding: 14px; }
+}
+@media print {
+  .sitehead, .toolbar, .bench .work, .warn { display: none !important; }
+  body.axon { background: #fff; }
+  .bench { display: block; }
+}

@@ -1,4 +1,4 @@
-# Haislip Lab: 10 static products
+# Haislip Lab: 11 static products
 
 Open `lab.html` for the hub. Everything is plain HTML/JS: no build step, no backend, no keys. Shared pieces live in `shared/` (Primer-dark theme, `lab.js`, WebAudio juice, and a small bloom pass). Three.js, PeerJS, and the QR library load from jsDelivr. Pages use relative paths so they work on raw.githack.com serving `main`.
 
@@ -9,6 +9,7 @@ Open `lab.html` for the hub. Everything is plain HTML/JS: no build step, no back
 | `infinite-jam/` | Audio-reactive 3D stage driven by crowd prompts | public MVP |
 | `arcade-kit/` | Drop-in script: scores, challenge links, tip + sponsor slot | public MVP |
 | `podcast-to-playable/` | Transcript → quote cards, chapters, 3D quiz in a link | public MVP |
+| `bci/` | Axon Review: simulate BCI exams and review a sample array session | product |
 | `chairside-ai/` | 3D procedure explainer, voice, EN/ES, kid mode | private prototype |
 | `smile-preview/` | On-device whitening simulation | private prototype |
 | `dental-jobs/` | Pay-range-required job board (sample data) | private prototype |
@@ -18,3 +19,5 @@ Open `lab.html` for the hub. Everything is plain HTML/JS: no build step, no back
 Money rules: dashboards show hand-entered real numbers ($0 today). There is no checkout anywhere. Sponsor slots say "DM first, then Venmo @alexnaughtonjr", and nothing is charged by the page.
 Sold sponsor hooks: `window.DRIFT_SPONSORS` (neon-drift), `SPONSOR` (live-arcade/host.html), `SPONSORS` (infinite-jam/stage.html), `data-sponsor` (arcade-kit).
 Private prototypes are personal side projects: sample data, no employer or brand affiliation, not marketed.
+
+To make another product like these and share it on X, follow [routines/product-and-post.md](routines/product-and-post.md). Draft the post, and publish it only after the exact text is approved.
