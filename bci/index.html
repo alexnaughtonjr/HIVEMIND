@@ -22,8 +22,9 @@
 <header class="sitehead">
   <a class="brand" href="./">Axon Review</a>
   <nav>
+    <a href="demo.html">Demo</a>
     <a href="pitch.html">Pitch brief</a>
-    <a class="btn primary" href="bench.html">Open the bench</a>
+    <a class="btn primary" href="bench.html?demo=1">Start the demo</a>
   </nav>
 </header>
 <div class="wrap product">
@@ -32,31 +33,31 @@
     <h1>After the task,<br>review the session.</h1>
     <p class="lead">Axon Review is a bench for the hour after a calibration, cursor, or click session. A reviewer checks channel yield, compares each cue with the decode, and leaves with a session report.</p>
     <div class="hero-actions">
-      <a class="btn primary big" href="bench.html">Run the evaluation demo</a>
-      <a class="btn big" href="pitch.html">Read the pitch brief</a>
+      <a class="btn primary big" href="bench.html?demo=1">Start the guided demo</a>
+      <a class="btn big" href="demo.html">See the demo steps</a>
     </div>
   </section>
 
   <h2>The job it is for</h2>
   <div class="grid g3">
     <div class="card"><b>Channel yield</b><p class="muted">See which sample channels are quiet before a longer review. A drop in usable channels changes how a session should be read.</p></div>
-    <div class="card"><b>Task review</b><p class="muted">Walk calibration, a cursor grid, and left, right, and middle clicks. Each cue stays next to the sample decode.</p></div>
-    <div class="card"><b>Session report</b><p class="muted">Export or print hits, misses, quiet channels, and simulated cursor throughput. Notes stay in the browser that ran the demo.</p></div>
+    <div class="card"><b>Task review</b><p class="muted">Walk calibration, cursor, clicks, go / no-go, and a fatigue check. Click a trial to jump the raster to that cue.</p></div>
+    <div class="card"><b>Session report</b><p class="muted">Export hits, misses, the confusion table, quiet and noisy channels, marks, and notes. Throughput on a cursor run is simulated.</p></div>
   </div>
 
   <h2>Ten-minute evaluation</h2>
   <ol class="steps">
-    <li>Open the bench and run Array check. Confirm two sample channels are marked quiet.</li>
-    <li>Run Decoder calibration, then Cursor grid. Open the finished run and read the trial list.</li>
-    <li>Run Click decode. Check left, right, and middle cues against the sample decode.</li>
-    <li>Export the session report. That file is the artifact a reviewer would keep.</li>
+    <li>Start the guided demo. On Array check, confirm E12 and E47 are quiet and E31 is noisy.</li>
+    <li>Open Decoder calibration. Click a miss, then read that channel's tuning.</li>
+    <li>Continue through Cursor grid, Click decode, and Go / no-go. Each cue stays next to the sample decode.</li>
+    <li>On Fatigue check, compare early yield with late yield. Four more channels drop late. Then export the session report.</li>
   </ol>
 
   <h2>What this evaluation build is</h2>
   <div class="grid g2">
     <div class="card">
       <b>Included now</b>
-      <p class="muted">Simulated 64-channel sessions, six exam types, raster and field review, channel map, sample decode, and a session report. Enough to judge the review flow.</p>
+      <p class="muted">Simulated 64-channel sessions, eight exam types, a guided demo, trial jump, tuning, confusion, channel health, and a session report. Enough to judge the review flow.</p>
     </div>
     <div class="card">
       <b>Not included</b>

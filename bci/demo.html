@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Axon Review · guided demo</title>
+<meta name="description" content="A guided demo of Axon Review: simulated BCI sessions a reviewer can open in the browser.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../shared/theme.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="axon">
+<header class="sitehead">
+  <a class="brand" href="./">Axon Review</a>
+  <nav>
+    <a href="pitch.html">Pitch brief</a>
+    <a class="btn primary" href="bench.html?demo=1">Start the demo</a>
+  </nav>
+</header>
+<article class="wrap product brief">
+  <p class="eyebrow">Guided demo · simulated sessions</p>
+  <h1>Review a session<br>in the browser.</h1>
+  <p class="lead">This demo opens seven prepared sample sessions. Each step names what a reviewer should check. Nothing here is recorded from a person or an implant.</p>
+
+  <h2>What the demo walks through</h2>
+  <ol class="steps">
+    <li>Array check. Two sample channels are quiet, and one is noisy.</li>
+    <li>Resting baseline. Spontaneous firing with no cue, used as the comparison run.</li>
+    <li>Decoder calibration. Open a miss, then read the tuning for the selected channel.</li>
+    <li>Cursor grid. Hits, misses, and a simulated throughput figure.</li>
+    <li>Click decode. Left, right, and middle cues beside the sample decode.</li>
+    <li>Go / no-go. A miss is a go that stayed quiet, or a no-go that moved.</li>
+    <li>Fatigue check. Compare channel yield at the start of the run and at the end.</li>
+  </ol>
+
+  <h2>How to run it</h2>
+  <p>Start the demo. The bench loads the first session. Use Next step to move through the set. Click a trial to jump the raster to that cue. Export the report when you want the artifact a reviewer would keep.</p>
+  <p style="margin-top:18px"><a class="btn primary" href="bench.html?demo=1">Start the demo</a></p>
+
+  <h2>Limits</h2>
+  <ul class="steps">
+    <li>Independent software. Not affiliated with Neuralink or any implant maker.</li>
+    <li>Demo data is simulated. It is not a recording from a person or a device.</li>
+    <li>Not a medical device, not a diagnostic tool, and not implant control software.</li>
+    <li>No participant identity is collected. Demo notes stay in the browser.</li>
+  </ul>
+
+  <p class="warn">Prepared by Alexander Haislip for an evaluation conversation. Contact: @alexnaughtonjr.</p>
+</article>
+</body>
+</html>

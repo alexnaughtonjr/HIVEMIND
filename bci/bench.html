@@ -13,6 +13,7 @@
 <header class="sitehead">
   <a class="brand" href="./">Axon Review</a>
   <nav>
+    <a href="demo.html">Demo</a>
     <a href="pitch.html">Pitch brief</a>
     <a href="./">Overview</a>
   </nav>
@@ -20,8 +21,16 @@
 <div class="wrap bench-wrap">
   <section class="hero axon-hero" style="padding:36px 20px 28px">
     <h1 style="font-size:clamp(36px,5vw,56px)">Session bench</h1>
-    <p class="lead" style="margin:6px 0 0">Run a simulated exam, then review channel yield, cues, and the sample decode.</p>
+    <p class="lead" style="margin:6px 0 0">Run a simulated exam, then review channel yield, cues, tuning, and the sample decode.</p>
   </section>
+
+  <div class="demo-bar hidden" id="demoBar">
+    <div>
+      <b id="demoTitle">Guided demo</b>
+      <p id="demoLook"></p>
+    </div>
+    <button class="btn primary" id="demoNext" type="button">Next step</button>
+  </div>
 
   <div class="bench">
     <aside class="panel work">
@@ -35,6 +44,7 @@
     <section class="viewer">
       <div class="toolbar">
         <button class="btn primary" id="runBtn" type="button">Run simulation</button>
+        <button class="btn" id="demoBtn" type="button">Start demo</button>
         <label class="small muted">Speed
           <select id="speed">
             <option value="1">1×</option>
@@ -45,6 +55,7 @@
         <button class="btn on" data-tool="pan" type="button">Pan</button>
         <button class="btn" data-tool="measure" type="button">Measure</button>
         <button class="btn" data-tool="annotate" type="button">Annotate</button>
+        <button class="btn" id="missBtn" type="button">Next miss</button>
         <label class="small muted">Gain <input id="gain" type="range" min="0.4" max="3" step="0.1" value="1" style="width:110px"></label>
         <button class="btn" id="exportBtn" type="button">Export report</button>
         <button class="btn" id="printBtn" type="button">Print report</button>
@@ -59,7 +70,7 @@
       </div>
       <canvas id="raster"></canvas>
       <canvas id="lfp"></canvas>
-      <p class="small muted">During review, drag the raster to pan, use the wheel to zoom time, and click a channel on the array. Measure takes two clicks.</p>
+      <p class="small muted">During review, click a trial to jump to that cue. Drag the raster to pan, use the wheel to zoom time, and click a channel on the array. Measure takes two clicks. Quiet channels stay dark. A noisy channel is dashed.</p>
     </section>
 
     <aside class="panel side">
@@ -67,6 +78,10 @@
       <div class="block" id="meta"></div>
       <h2>Sample decode</h2>
       <div class="block"><ul id="trialList"></ul></div>
+      <h2>Confusion</h2>
+      <div class="block matrix" id="confusion"></div>
+      <h2>Channel tuning</h2>
+      <div class="block" id="tuning"></div>
       <h2>Channel health</h2>
       <div class="block"><ul id="healthList"></ul></div>
       <h2>Marks</h2>
@@ -76,7 +91,7 @@
         <ul id="markList"></ul>
       </div>
       <h2>Notes</h2>
-      <div class="block"><textarea class="note" id="note" maxlength="800" placeholder="Notes stay in this browser."></textarea></div>
+      <div class="block"><textarea class="note" id="note" maxlength="800" placeholder="Notes stay in this browser and are included in the export."></textarea></div>
     </aside>
   </div>
 

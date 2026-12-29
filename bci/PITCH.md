@@ -8,11 +8,14 @@ This is a talk track for a conversation with an implanted BCI research team, inc
 
 ## Demo, in order
 
-1. Array check. Point at the two quiet sample channels.
-2. Decoder calibration. Show cue versus sample decode.
-3. Cursor grid. Show hits, misses, and the simulated throughput line. Say the number is simulated, not a participant score.
-4. Click decode. Show left, right, and middle cues.
-5. Export the session report.
+1. Start the guided demo.
+2. Array check. Point at the quiet sample channels and the noisy channel.
+3. Decoder calibration. Open a miss, then show tuning for the selected channel.
+4. Cursor grid. Show hits, misses, and the simulated throughput line. Say the number is simulated, not a participant score.
+5. Click decode. Show left, right, and middle cues.
+6. Go / no-go. Show a hold that stayed quiet, or a miss.
+7. Fatigue check. Compare early yield with late yield.
+8. Export the session report.
 
 ## The ask
 

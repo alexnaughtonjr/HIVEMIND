@@ -24,6 +24,7 @@ body.axon h2 { font-size: clamp(26px, 3vw, 36px); font-weight: 300; margin: 2.2e
 body.axon .panel h2 { font-size: 12px; font-weight: 400; letter-spacing: .08em; margin: 0; }
 body.axon a { color: #000; }
 body.axon .muted { color: #555; }
+body.axon .hero.axon-hero p.lead { color: #d9d9d9; }
 body.axon .wrap { max-width: 1120px; }
 body.axon .wrap.bench-wrap { max-width: 1480px; }
 
@@ -117,7 +118,7 @@ body.axon .axon-hero a.btn.primary:hover { background: #ebebeb; color: #000; }
   gap: 12px;
   margin-top: 12px;
 }
-.work, .side { overflow: auto; max-height: 860px; }
+.work, .side { overflow: auto; max-height: none; }
 .panel h2 { font-size: 12px; margin: 0; padding: 14px 14px 8px; color: #555; letter-spacing: .08em; text-transform: uppercase; font-weight: 400; }
 .exam, .run {
   display: flex; flex-direction: column; gap: 2px;
@@ -143,6 +144,21 @@ body.axon .axon-hero a.btn.primary:hover { background: #ebebeb; color: #000; }
 .hudline { display: flex; flex-wrap: wrap; gap: 8px; font-size: 12px; color: #555; }
 .chip { border: 1px solid #d9d9d9; border-radius: 999px; padding: 2px 8px; }
 
+.demo-bar {
+  display: flex; justify-content: space-between; gap: 16px; align-items: center;
+  margin-top: 12px; padding: 14px 16px; border: 1px solid #000; background: #fff;
+}
+.demo-bar p { margin: 4px 0 0; color: #555; }
+.trial {
+  display: block; width: 100%; text-align: left; background: transparent; border: 0;
+  border-bottom: 1px solid #eee; padding: 6px 0; font: inherit; font-size: 12px; color: #000; cursor: pointer;
+}
+.trial.on { font-weight: 600; background: #f0f0f0; }
+.trial.miss { color: #000; }
+.matrix table { width: 100%; border-collapse: collapse; font-size: 11px; }
+.matrix th, .matrix td { border-bottom: 1px solid #eee; padding: 4px 3px; text-align: right; font-weight: 400; }
+.matrix th:first-child, .matrix td:first-child { text-align: left; }
+.matrix td.miss { font-weight: 600; }
 .side .block { padding: 0 12px 12px; }
 .meta-row { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; padding: 6px 0; border-bottom: 1px solid #eee; }
 .meta-row span { color: #555; }
@@ -174,7 +190,7 @@ body.axon .axon-hero a.btn.primary:hover { background: #ebebeb; color: #000; }
   .sitehead { padding: 14px; }
 }
 @media print {
-  .sitehead, .toolbar, .bench .work, .warn { display: none !important; }
+  .sitehead, .toolbar, .bench .work, .warn, .demo-bar { display: none !important; }
   body.axon { background: #fff; }
   .bench { display: block; }
 }
