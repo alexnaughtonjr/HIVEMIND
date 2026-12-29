@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Haislip Lab · ten products you can open</title>
-<meta name="description" content="Ten small, free, static products by Alexander Haislip. Play a 3D game, host a phone-controlled arena, or turn a transcript into a quiz. No accounts.">
-<meta property="og:title" content="Haislip Lab · ten products you can open">
-<meta property="og:description" content="Play Neon Drift, host Live Arcade, or open any of ten static products. No install, no account.">
+<title>Haislip Lab · eleven products you can open</title>
+<meta name="description" content="Eleven small, free, static products by Alexander Haislip. Play a 3D game, host a phone-controlled arena, or turn a transcript into a quiz. No accounts.">
+<meta property="og:title" content="Haislip Lab · eleven products you can open">
+<meta property="og:description" content="Play Neon Drift, host Live Arcade, or open any of eleven static products. No install, no account.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://raw.githack.com/alexnaughtonjr/HIVEMIND/main/lab.html">
 <meta property="og:image" content="https://raw.githack.com/alexnaughtonjr/HIVEMIND/main/shared/og/lab.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Haislip Lab · ten products you can open">
-<meta name="twitter:description" content="Play Neon Drift, host Live Arcade, or open any of ten static products. No install, no account.">
+<meta name="twitter:title" content="Haislip Lab · eleven products you can open">
+<meta name="twitter:description" content="Play Neon Drift, host Live Arcade, or open any of eleven static products. No install, no account.">
 <meta name="twitter:image" content="https://raw.githack.com/alexnaughtonjr/HIVEMIND/main/shared/og/lab.png">
 <link rel="icon" href="data:,">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
@@ -23,12 +23,12 @@
 <div class="wrap">
 <section class="hero">
   <span class="pill green">built in public · open in the browser</span>
-  <h1>Ten products.<br>Tap one. You're in.</h1>
+  <h1>Eleven products.<br>Tap one. You're in.</h1>
   <p class="lead">Each card is a finished static page: a daily 3D race, a party arena your phone controls, a stage you steer with words. No account, no checkout, nothing to install.</p>
   <div class="cta-row" id="share"></div>
   <div class="cta-row">
     <a class="btn primary big" href="weekly-game-drop/neon-drift/">▶ Play today's race</a>
-    <a class="btn big" href="#products">See all ten</a>
+    <a class="btn big" href="#products">See all eleven</a>
   </div>
 </section>
 <h2 id="products">Public</h2>
@@ -40,10 +40,10 @@
 <script src="https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.min.js"></script>
 <script src="shared/lab.js"></script>
 <script>
-Lab.chrome({id:'lab', name:'Haislip Lab', icon:'🧪', tag:'10 products'});
+Lab.chrome({id:'lab', name:'Haislip Lab', icon:'🧪', tag:'11 products'});
 Lab.mountShare(document.getElementById('share'), {
   title: 'Haislip Lab',
-  text: 'Ten small browser products. Play today’s 3D race:'
+  text: 'Eleven small browser products. Play today’s 3D race:'
 });
 const P = [
   ['pv-drift','Weekly Game Drop','Same 3D course for everyone today. Race your own ghost.',[['▶ Play Neon Drift','weekly-game-drop/neon-drift/'],['About','weekly-game-drop/']],'NEON DRIFT'],
@@ -51,6 +51,7 @@ const P = [
   ['pv-jam','Infinite Jam','Type a vibe on your phone. The stage and the groove change.',[['▶ Open stage','infinite-jam/stage.html'],['About','infinite-jam/']],'TYPE A VIBE'],
   ['pv-kit','Arcade Kit','One script tag: scores, dares, a tip, a sponsor slot.',[['▶ Play demo','arcade-kit/demo/'],['Docs','arcade-kit/']],'ORB POP'],
   ['pv-pod','Podcast → Playable','Paste a transcript. Get quote cards and a 3D quiz link.',[['▶ Try a sample','podcast-to-playable/']],'QUIZ LINK'],
+  ['pv-axon','Axon Review','Simulate a BCI exam, then review the array session.',[['▶ Open the bench','bci/bench.html'],['Product','bci/']],'AXON REVIEW'],
 ];
 const D = [
   ['pv-chair','Chairside Explainer','A filling, explained in about a minute. Voice, kid mode, Spanish.',[['▶ Start','chairside-ai/']]],
@@ -65,7 +66,7 @@ function card(p, priv){
   art.innerHTML = (p[0]==='pv-drift' ? '<i></i>' : '') + '<b>' + p[4] + '</b>';
   const body = Lab.h('div',{class:'body'});
   body.append(Lab.h('b',{}, p[1]));
-  body.append(Lab.h('span',{class:'pill ' + (priv?'orange':'green'), style:'align-self:flex-start'}, priv?'private prototype':'live'));
+  body.append(Lab.h('span',{class:'pill ' + (priv?'orange':'green'), style:'align-self:flex-start'}, priv?'private prototype':(p[0]==='pv-axon'?'product':'live')));
   body.append(Lab.h('p',{class:'small muted'}, p[2]));
   const row = Lab.h('div',{class:'row'});
   p[3].forEach((pair,i) => row.append(Lab.h('a',{class:'btn'+(i?'':' primary'), href:pair[1]}, pair[0])));
