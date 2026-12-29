@@ -109,7 +109,7 @@
 
   function drawArray(rates, health) {
     const { ctx, w, h } = fitCanvas(arrayCanvas);
-    ctx.fillStyle = '#010409';
+    ctx.fillStyle = '#000000';
     ctx.fillRect(0, 0, w, h);
     const pad = 16 * (window.devicePixelRatio || 1);
     const cw = (w - pad * 2) / AxonSim.COLS;
@@ -120,11 +120,11 @@
       let v = 0.15;
       if (rates) v = Math.min(1, rates[chan.i] / 40);
       if (health) v = health[chan.i].status === 'quiet' ? 0.08 : 0.7;
-      const g = Math.round(40 + v * 180);
-      ctx.fillStyle = 'rgb(' + Math.round(20 + v * 40) + ',' + g + ',' + Math.round(80 + v * 80) + ')';
+      const g = Math.round(36 + v * 200);
+      ctx.fillStyle = 'rgb(' + g + ',' + g + ',' + g + ')';
       ctx.fillRect(x + 2, y + 2, cw - 4, ch - 4);
       if (chan.i === state.channel) {
-        ctx.strokeStyle = '#f0883e';
+        ctx.strokeStyle = '#ffffff';
         ctx.lineWidth = 2;
         ctx.strokeRect(x + 1, y + 1, cw - 2, ch - 2);
       }
@@ -133,17 +133,17 @@
 
   function drawTask(live) {
     const { ctx, w, h } = fitCanvas(taskCanvas);
-    ctx.fillStyle = '#010409';
+    ctx.fillStyle = '#000000';
     ctx.fillRect(0, 0, w, h);
-    ctx.strokeStyle = '#30363d';
+    ctx.strokeStyle = '#3b3b3b';
     ctx.strokeRect(8, 8, w - 16, h - 16);
     const cx = w / 2, cy = h / 2;
-    ctx.fillStyle = '#8b949e';
-    ctx.font = '12px JetBrains Mono, monospace';
+    ctx.fillStyle = '#a3a3a3';
+    ctx.font = '12px Helvetica Neue, Helvetica, Arial, sans-serif';
     const cue = live && live.cue ? live.cue.cue : (state.running ? '…' : (state.session ? 'review' : 'ready'));
     ctx.fillText(exam().name, 16, 24);
-    ctx.fillStyle = '#e6edf3';
-    ctx.font = '22px JetBrains Mono, monospace';
+    ctx.fillStyle = '#ffffff';
+    ctx.font = '22px Helvetica Neue, Helvetica, Arial, sans-serif';
     ctx.fillText(String(cue), 16, h - 20);
 
     if (state.examId === 'cursor') {
@@ -152,7 +152,7 @@
       targets.forEach((p, i) => {
         ctx.beginPath();
         ctx.arc(p[0] * w, p[1] * h, 10, 0, Math.PI * 2);
-        ctx.strokeStyle = i === idx ? '#58a6ff' : '#30363d';
+        ctx.strokeStyle = i === idx ? '#ffffff' : '#3b3b3b';
         ctx.stroke();
       });
       if (live && live.cue) {
@@ -161,14 +161,14 @@
         cursor.x += (target[0] - cursor.x) * pull;
         cursor.y += (target[1] - cursor.y) * pull;
       }
-      ctx.fillStyle = '#7ee787';
+      ctx.fillStyle = '#ffffff';
       ctx.beginPath();
       ctx.arc(cursor.x * w, cursor.y * h, 7, 0, Math.PI * 2);
       ctx.fill();
     } else if (live && live.cue && live.active) {
       const dir = { left: [-1, 0], right: [1, 0], up: [0, -1], down: [0, 1], go: [0, 0], 'no-go': [0, 0] }[live.cue.cue];
       if (dir) {
-        ctx.strokeStyle = live.cue.cue === 'no-go' ? '#f85149' : '#58a6ff';
+        ctx.strokeStyle = live.cue.cue === 'no-go' ? '#cb0000' : '#ffffff';
         ctx.lineWidth = 3;
         ctx.beginPath();
         ctx.moveTo(cx, cy);
@@ -187,16 +187,16 @@
       liveSpikes[i] = liveSpikes[i].filter((ts) => ts >= t0 - 0.05);
     }
     const { ctx, w, h } = fitCanvas(raster);
-    ctx.fillStyle = '#010409';
+    ctx.fillStyle = '#000000';
     ctx.fillRect(0, 0, w, h);
     const rowH = h / AxonSim.N;
     for (let i = 0; i < AxonSim.N; i++) {
       const y = i * rowH;
       if (i === state.channel) {
-        ctx.fillStyle = '#1c2330';
+        ctx.fillStyle = '#1a1a1a';
         ctx.fillRect(0, y, w, rowH);
       }
-      ctx.fillStyle = '#7ee787';
+      ctx.fillStyle = '#ffffff';
       liveSpikes[i].forEach((ts) => {
         if (ts < t0 || ts > t) return;
         const x = ((ts - t0) / span) * w;
@@ -207,12 +207,12 @@
 
   function drawLfpLive(t, live) {
     const { ctx, w, h } = fitCanvas(lfp);
-    ctx.fillStyle = '#010409';
+    ctx.fillStyle = '#000000';
     ctx.fillRect(0, 0, w, h);
     const ids = [2, 5, 18, 21, 37, 42];
     ids.forEach((id, row) => {
       const y0 = (row + 0.5) * (h / ids.length);
-      ctx.strokeStyle = id === state.channel ? '#f0883e' : '#58a6ff';
+      ctx.strokeStyle = id === state.channel ? '#ffffff' : '#8a8a8a';
       ctx.beginPath();
       for (let x = 0; x < w; x++) {
         const tt = t - (w - x) / 180;
@@ -221,8 +221,8 @@
         if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
       }
       ctx.stroke();
-      ctx.fillStyle = '#8b949e';
-      ctx.font = '11px JetBrains Mono, monospace';
+      ctx.fillStyle = '#a3a3a3';
+      ctx.font = '11px Helvetica Neue, Helvetica, Arial, sans-serif';
       ctx.fillText(AxonSim.CHANNELS[id].id, 8, y0 - 10);
     });
   }
@@ -231,13 +231,13 @@
     drawArray(null, null);
     drawTask(null);
     const r = fitCanvas(raster);
-    r.ctx.fillStyle = '#010409';
+    r.ctx.fillStyle = '#000000';
     r.ctx.fillRect(0, 0, r.w, r.h);
-    r.ctx.fillStyle = '#8b949e';
-    r.ctx.font = '14px JetBrains Mono, monospace';
+    r.ctx.fillStyle = '#a3a3a3';
+    r.ctx.font = '14px Helvetica Neue, Helvetica, Arial, sans-serif';
     r.ctx.fillText('Run a simulation to fill the raster.', 16, 28);
     const l = fitCanvas(lfp);
-    l.ctx.fillStyle = '#010409';
+    l.ctx.fillStyle = '#000000';
     l.ctx.fillRect(0, 0, l.w, l.h);
     $('clock').textContent = 'idle';
     $('cueRead').textContent = exam().name;
@@ -256,7 +256,7 @@
   function drawReviewRaster() {
     const s = state.session;
     const { ctx, w, h } = fitCanvas(raster);
-    ctx.fillStyle = '#010409';
+    ctx.fillStyle = '#000000';
     ctx.fillRect(0, 0, w, h);
     const rowH = h / AxonSim.N;
     const t0 = state.viewStart;
@@ -264,10 +264,10 @@
     for (let i = 0; i < AxonSim.N; i++) {
       const y = i * rowH;
       if (i === state.channel) {
-        ctx.fillStyle = '#1c2330';
+        ctx.fillStyle = '#1a1a1a';
         ctx.fillRect(0, y, w, rowH);
       }
-      ctx.fillStyle = '#7ee787';
+      ctx.fillStyle = '#ffffff';
       s.spikes[i].forEach((ts) => {
         if (ts < t0 || ts > t1) return;
         const x = ((ts - t0) / state.viewSpan) * w;
@@ -277,14 +277,14 @@
     s.events.forEach((ev) => {
       if (ev.t < t0 || ev.t > t1) return;
       const x = ((ev.t - t0) / state.viewSpan) * w;
-      ctx.strokeStyle = '#58a6ff';
+      ctx.strokeStyle = '#ffffff';
       ctx.beginPath();
       ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke();
     });
     state.marks.forEach((m) => {
       if (m.t < t0 || m.t > t1) return;
       const x = ((m.t - t0) / state.viewSpan) * w;
-      ctx.strokeStyle = '#f0883e';
+      ctx.strokeStyle = '#ffffff';
       ctx.beginPath();
       ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke();
     });
@@ -293,7 +293,7 @@
   function drawReviewLfp() {
     const s = state.session;
     const { ctx, w, h } = fitCanvas(lfp);
-    ctx.fillStyle = '#010409';
+    ctx.fillStyle = '#000000';
     ctx.fillRect(0, 0, w, h);
     const ids = Object.keys(s.lfp);
     const t0 = state.viewStart;
@@ -301,7 +301,7 @@
     ids.forEach((id, row) => {
       const buf = s.lfp[id];
       const y0 = (row + 0.5) * (h / ids.length);
-      ctx.strokeStyle = AxonSim.CHANNELS[state.channel].id === id ? '#f0883e' : '#58a6ff';
+      ctx.strokeStyle = AxonSim.CHANNELS[state.channel].id === id ? '#ffffff' : '#8a8a8a';
       ctx.beginPath();
       const i0 = Math.max(0, Math.floor(t0 * s.lfpRate));
       const i1 = Math.min(buf.length - 1, Math.ceil(t1 * s.lfpRate));
@@ -311,8 +311,8 @@
         if (i === i0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
       }
       ctx.stroke();
-      ctx.fillStyle = '#8b949e';
-      ctx.font = '11px JetBrains Mono, monospace';
+      ctx.fillStyle = '#a3a3a3';
+      ctx.font = '11px Helvetica Neue, Helvetica, Arial, sans-serif';
       ctx.fillText(id, 8, y0 - 12);
     });
   }
