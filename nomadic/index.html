@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nomadic · find travelers nearby, safely</title>
+<meta name="description" content="Nomadic helps travelers find other travelers in the same town. Location is optional and approximate. Nobody can message you unless you both agree.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="large">
+<header class="top">
+  <strong>Nomadic</strong>
+  <span>Safety first</span>
+</header>
+<main>
+  <section id="welcome">
+    <h1>Meet travelers nearby, without giving away where you are parked.</h1>
+    <p class="lead">Nomadic is for people on the road. If you are driving through Oklahoma, you can see sample travelers who are also in Oklahoma. You will see the town, not a campsite, a parking spot, or a live pin.</p>
+    <div class="card safe">
+      <h2>How Nomadic stays safer</h2>
+      <ul class="plain">
+        <li>Location is optional. You can pick a state instead.</li>
+        <li>Other people see your town, never your exact location.</li>
+        <li>Nobody can message you unless you both say yes.</li>
+        <li>Report or block anyone. They disappear from your list right away.</li>
+        <li>This demo uses sample travelers. It is not a live map of real people.</li>
+      </ul>
+    </div>
+    <button class="btn primary" id="startBtn" type="button">Start</button>
+  </section>
+
+  <section id="rules" class="hidden">
+    <h1>Please read this first</h1>
+    <div class="card warn">
+      <ul class="plain">
+        <li>Do not share your campsite, hotel room, or parking spot.</li>
+        <li>If you meet, meet in a public place, in daylight, and tell someone where you are going.</li>
+        <li>Nomadic will never ask for money, a ride from a stranger at night, or your exact location.</li>
+        <li>If someone makes you uncomfortable, block them. You do not owe anyone a reply.</li>
+      </ul>
+    </div>
+    <label><input id="agree" type="checkbox" style="width:auto; min-height:auto; margin-right:8px"> I understand. Keep me safe.</label>
+    <button class="btn primary" id="rulesBtn" type="button">Continue</button>
+  </section>
+
+  <section id="profile" class="hidden">
+    <h1>Your traveler card</h1>
+    <p>Use a first name only. You can change this later.</p>
+    <label for="name">First name</label>
+    <input id="name" maxlength="24" autocomplete="given-name" placeholder="Alex">
+    <label for="age">Age range</label>
+    <select id="age">
+      <option>30s</option>
+      <option>40s</option>
+      <option selected>50s</option>
+      <option>60s</option>
+      <option>Prefer not to say</option>
+    </select>
+    <label for="home">Home state</label>
+    <select id="home"></select>
+    <label><input id="dog" type="checkbox" style="width:auto; min-height:auto; margin-right:8px"> I am traveling with a dog</label>
+    <label><input id="rescue" type="checkbox" style="width:auto; min-height:auto; margin-right:8px"> I care about rescue dogs and want to see official shelters, not strangers asking for help</label>
+    <button class="btn primary" id="profileBtn" type="button">Save and continue</button>
+  </section>
+
+  <section id="place" class="hidden">
+    <h1>Where are you traveling?</h1>
+    <p>Nomadic uses your location only to name the town. It does not keep a map of where you are parked.</p>
+    <button class="btn primary" id="locateBtn" type="button">Use my location</button>
+    <p class="hint" id="locateHint">Your browser will ask permission. You can say no.</p>
+    <label for="state">Or choose the state you are in</label>
+    <select id="state"></select>
+    <button class="btn" id="stateBtn" type="button">Use this state</button>
+  </section>
+
+  <section id="nearby" class="hidden">
+    <h1>Travelers in <span id="townLabel">your town</span></h1>
+    <p id="nearbyLead" class="lead"></p>
+    <div class="card">
+      <label for="filter">Show</label>
+      <select id="filter">
+        <option value="all">Everyone in this town</option>
+        <option value="home">People from this state</option>
+        <option value="dog">Traveling with a dog</option>
+      </select>
+      <label><input id="largeType" type="checkbox" checked style="width:auto; min-height:auto; margin-right:8px"> Larger text</label>
+    </div>
+    <div id="people"></div>
+    <div class="card" id="shelterCard">
+      <h2>Rescue dogs</h2>
+      <p>If you want to help a homeless dog, contact a local shelter or rescue. Do not send money or meet a stranger because of a message in an app.</p>
+      <p class="hint" id="shelterText"></p>
+    </div>
+  </section>
+
+  <section id="requests" class="hidden">
+    <h1>Connection requests</h1>
+    <p>A request is not a message. You can accept or decline.</p>
+    <h2>Waiting for you</h2>
+    <div id="incoming"></div>
+    <h2>People you asked</h2>
+    <div id="outgoing"></div>
+  </section>
+
+  <section id="messages" class="hidden">
+    <h1>Messages</h1>
+    <p>You can write only after both people accept.</p>
+    <div id="threads"></div>
+    <div id="thread" class="hidden">
+      <button class="btn" id="backThreads" type="button">Back to messages</button>
+      <h2 id="threadName"></h2>
+      <div id="threadLog"></div>
+      <label for="draft">Your message</label>
+      <textarea id="draft" maxlength="280" placeholder="Say hello and suggest a public place if you want to meet."></textarea>
+      <button class="btn primary" id="sendBtn" type="button">Send</button>
+      <button class="btn danger" id="threadBlock" type="button">Block this person</button>
+    </div>
+  </section>
+
+  <section id="safety" class="hidden">
+    <h1>Safety</h1>
+    <div class="card safe">
+      <ul class="plain">
+        <li>Your exact location is never shown.</li>
+        <li>Messages stay closed until both people accept.</li>
+        <li>Block and report are on every traveler card.</li>
+        <li>Sample travelers in this demo are not real people.</li>
+      </ul>
+    </div>
+    <h2>Blocked</h2>
+    <div id="blocked"></div>
+    <button class="btn" id="resetBtn" type="button">Clear this demo on this device</button>
+  </section>
+</main>
+<nav class="nav hidden" id="nav">
+  <button type="button" data-go="nearby" class="on">Nearby</button>
+  <button type="button" data-go="requests">Requests</button>
+  <button type="button" data-go="messages">Messages</button>
+  <button type="button" data-go="safety">Safety</button>
+</nav>
+<script src="app.js"></script>
+</body>
+</html>
