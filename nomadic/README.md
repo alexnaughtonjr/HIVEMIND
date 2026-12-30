@@ -10,7 +10,7 @@ Safety is the default:
 - Report or block removes that person from your list.
 - The people in this demo are sample travelers, not real users.
 
-The screens use large type and plain buttons so they are easier to read for adults in their 30s through 60s.
+The screens use a plain sans-serif typeface, strong contrast, large checkboxes, and wide buttons so the app is easier to read and tap around age 50. Extra-large text is on by default.
 
 ## Open it
 

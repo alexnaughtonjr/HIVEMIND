@@ -305,7 +305,7 @@
     $('largeType').checked = state.large !== false;
     $('startBtn').onclick = () => show(state.agreed ? (state.profile ? (state.town ? 'nearby' : 'place') : 'profile') : 'rules');
     $('rulesBtn').onclick = () => {
-      if (!$('agree').checked) { alert('Please confirm you understand the safety notes.'); return; }
+      if (!$('agree').checked) { alert('Please confirm that you understand.'); return; }
       state.agreed = true;
       show('profile');
     };

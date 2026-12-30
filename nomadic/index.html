@@ -17,6 +17,7 @@
   <section id="welcome">
     <h1>Meet travelers nearby, without giving away where you are parked.</h1>
     <p class="lead">Nomadic is for people on the road. If you are driving through Oklahoma, you can see sample travelers who are also in Oklahoma. You will see the town, not a campsite, a parking spot, or a live pin.</p>
+    <button class="btn primary" id="startBtn" type="button">Start</button>
     <div class="card safe">
       <h2>How Nomadic stays safer</h2>
       <ul class="plain">
@@ -27,21 +28,22 @@
         <li>This demo uses sample travelers. It is not a live map of real people.</li>
       </ul>
     </div>
-    <button class="btn primary" id="startBtn" type="button">Start</button>
   </section>
 
   <section id="rules" class="hidden">
-    <h1>Please read this first</h1>
+    <h1>Read this first</h1>
     <div class="card warn">
       <ul class="plain">
-        <li>Do not share your campsite, hotel room, or parking spot.</li>
-        <li>If you meet, meet in a public place, in daylight, and tell someone where you are going.</li>
-        <li>Nomadic will never ask for money, a ride from a stranger at night, or your exact location.</li>
-        <li>If someone makes you uncomfortable, block them. You do not owe anyone a reply.</li>
+        <li>Do not share your campsite, hotel, or parking spot.</li>
+        <li>Meet in a public place, in daylight, and tell someone.</li>
+        <li>Nomadic will never ask for money or your exact location.</li>
+        <li>If you feel uneasy, block them.</li>
       </ul>
     </div>
-    <label><input id="agree" type="checkbox" style="width:auto; min-height:auto; margin-right:8px"> I understand. Keep me safe.</label>
-    <button class="btn primary" id="rulesBtn" type="button">Continue</button>
+    <div class="dock">
+      <label class="check"><input id="agree" type="checkbox"> I understand</label>
+      <button class="btn primary" id="rulesBtn" type="button">Continue</button>
+    </div>
   </section>
 
   <section id="profile" class="hidden">
@@ -59,8 +61,8 @@
     </select>
     <label for="home">Home state</label>
     <select id="home"></select>
-    <label><input id="dog" type="checkbox" style="width:auto; min-height:auto; margin-right:8px"> I am traveling with a dog</label>
-    <label><input id="rescue" type="checkbox" style="width:auto; min-height:auto; margin-right:8px"> I care about rescue dogs and want to see official shelters, not strangers asking for help</label>
+    <label class="check"><input id="dog" type="checkbox"> I am traveling with a dog</label>
+    <label class="check"><input id="rescue" type="checkbox"> Show official shelters for rescue dogs</label>
     <button class="btn primary" id="profileBtn" type="button">Save and continue</button>
   </section>
 
@@ -84,7 +86,7 @@
         <option value="home">People from this state</option>
         <option value="dog">Traveling with a dog</option>
       </select>
-      <label><input id="largeType" type="checkbox" checked style="width:auto; min-height:auto; margin-right:8px"> Larger text</label>
+      <label class="check"><input id="largeType" type="checkbox" checked> Even larger text</label>
     </div>
     <div id="people"></div>
     <div class="card" id="shelterCard">
