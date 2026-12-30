@@ -20,7 +20,7 @@ npm install
 npm start
 ```
 
-Then open <http://localhost:4173/>.
+Then open <http://localhost:4173/>. The pages live in `public/`.
 
 Save a traveler card, choose Oklahoma, and you will see other people who checked in to Oklahoma City, plus labeled sample travelers. Ask to connect. Messages stay closed until both people accept.
 
@@ -34,4 +34,4 @@ From the repository root:
 python3 -m http.server 8080
 ```
 
-Then open <http://localhost:8080/nomadic/>. Without the Nomadic server, the page shows labeled sample travelers only.
+Then open <http://localhost:8080/nomadic/public/>. Without the Nomadic server, the page shows labeled sample travelers only.

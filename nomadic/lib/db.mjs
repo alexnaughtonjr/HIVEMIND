@@ -1,6 +1,10 @@
 import { readdir, readFile } from "node:fs/promises";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
 import { PGlite } from "@electric-sql/pglite";
 import pg from "pg";
+
+const migrationsDir = join(dirname(fileURLToPath(import.meta.url)), "..", "migrations");
 
 const databaseUrl = process.env.DATABASE_URL?.trim() ?? "";
 const published = (process.env.CURSOR_APP_ID?.trim() ?? "") !== "";
@@ -28,9 +32,9 @@ async function startLocal() {
   try {
     await db.exec("create table if not exists schema_migrations (name text primary key)");
     const done = new Set((await db.query("select name from schema_migrations")).rows.map((row) => row.name));
-    const files = (await readdir("migrations").catch(() => [])).filter((file) => file.endsWith(".sql")).sort();
+    const files = (await readdir(migrationsDir).catch(() => [])).filter((file) => file.endsWith(".sql")).sort();
     for (const file of files.filter((name) => !done.has(name))) {
-      const migration = await readFile(`migrations/${file}`, "utf8");
+      const migration = await readFile(join(migrationsDir, file), "utf8");
       await db.transaction(async (tx) => {
         await tx.exec(migration);
         await tx.query("insert into schema_migrations (name) values ($1)", [file]);
