@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#120816">
+  <meta name="description" content="It is New Year's Eve and the old texts are coming back. Tap each one before it sends.">
+  <title>Don't Text Your Ex</title>
+  <meta property="og:title" content="Don't Text Your Ex">
+  <meta property="og:description" content="New Year's Eve. Tap the text before it sends.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="/dont-text/og.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📵</text></svg>">
+  <link rel="preload" href="vendor/fredoka.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="view" aria-label="A phone full of unsent New Year's Eve texts"></canvas>
+
+  <header id="hud" hidden>
+    <div class="stat"><b id="saves">0</b><span>deleted</span></div>
+    <div class="mid"><b id="clock">11:58</b><span id="lives">3 chances left</span></div>
+    <div class="right"><b id="score">0</b><button id="mute" type="button" aria-pressed="true" aria-label="Sound">♪</button></div>
+  </header>
+
+  <section id="title" class="screen">
+    <p id="dare" class="dare" hidden></p>
+    <h1>Don't Text<br>Your Ex</h1>
+    <p class="lead">New Year's Eve. The drafts are coming back.<br>Tap each one before it sends.</p>
+    <button id="start" class="big" type="button" disabled>Putting the phone down…</button>
+    <p class="small"><span class="touch">Tap a text to delete it</span><span class="mouse">Click a text to delete it</span></p>
+  </section>
+
+  <section id="end" class="screen" hidden>
+    <p class="kicker" id="why"></p>
+    <h2 id="rank"></h2>
+    <p id="stats"></p>
+    <p id="versus"></p>
+    <div class="row">
+      <button id="again" class="big" type="button">One more try</button>
+      <button id="dareBtn" type="button">Dare a friend</button>
+      <a id="post" target="_blank" rel="noopener">Post on X</a>
+    </div>
+    <p class="small"><a href="../index.html">More daily games</a></p>
+  </section>
+
+  <script src="game.js"></script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+@font-face { font-family: "Fredoka"; src: url("vendor/fredoka.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+html, body { height: 100%; overflow: hidden; background: #120816; color: #fff4ea; font: 500 17px/1.4 "Fredoka", ui-rounded, system-ui, sans-serif; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; overscroll-behavior: none; }
+#view { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+
+#hud { position: fixed; inset: 0 0 auto 0; z-index: 2; display: grid; grid-template-columns: minmax(90px, 1fr) auto minmax(90px, 1fr); align-items: start; gap: 8px; padding: calc(12px + env(safe-area-inset-top)) calc(14px + env(safe-area-inset-right)) 0 calc(14px + env(safe-area-inset-left)); pointer-events: none; text-shadow: 0 2px 8px #120816; }
+.stat b, .right b, .mid b { display: block; font-size: clamp(22px, 4.6vmin, 36px); font-variant-numeric: tabular-nums; }
+.stat span, .mid span { display: block; font-size: 13px; color: #e4cbe0; white-space: nowrap; }
+.mid { text-align: center; line-height: 1.05; }
+.right { display: flex; justify-content: flex-end; align-items: center; gap: 12px; }
+#mute { pointer-events: auto; flex: 0 0 38px; width: 38px; height: 38px; border: 0; border-radius: 50%; background: rgba(255, 244, 234, .16); color: #fff4ea; font: 700 16px "Fredoka", sans-serif; cursor: pointer; }
+#mute[aria-pressed="false"] { opacity: .5; text-decoration: line-through; }
+
+.screen { position: fixed; inset: 0; z-index: 3; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 12px; padding: 20px 20px calc(5vh + env(safe-area-inset-bottom)); text-align: center; background: linear-gradient(to top, rgba(18, 8, 22, .94), rgba(18, 8, 22, .42) 50%, rgba(18, 8, 22, 0) 76%); }
+h1 { position: absolute; top: calc(5.5vh + env(safe-area-inset-top)); left: 12px; right: 12px; font-size: clamp(46px, 11vmin, 96px); line-height: .9; font-weight: 700; letter-spacing: -.03em; color: #fff; text-shadow: 0 .045em 0 #ff5d8a, 0 .1em .28em rgba(0, 0, 0, .55); }
+h2 { font-size: clamp(32px, 7.5vmin, 60px); line-height: 1; font-weight: 700; text-wrap: balance; }
+.kicker { color: #ffd56a; font-weight: 700; font-size: 20px; }
+.lead { font-size: clamp(18px, 2.6vmin + 4px, 24px); line-height: 1.3; max-width: 20em; text-wrap: balance; }
+.small { font-size: 15px; color: #e4cbe0; }
+.small a { color: inherit; }
+.mouse { display: none; }
+@media (hover: hover) and (pointer: fine) { .mouse { display: inline; } .touch { display: none; } }
+button.big, .row button, .row a { border: 0; border-radius: 999px; cursor: pointer; text-decoration: none; font: 700 19px/1 "Fredoka", sans-serif; padding: 17px 26px; color: #120816; background: #fff4ea; box-shadow: 0 5px 0 rgba(0, 0, 0, .45); }
+button.big { background: #ff5d8a; font-size: 23px; padding: 19px 36px; color: #2a0814; }
+button:active, .row a:active { transform: translateY(3px); box-shadow: 0 2px 0 rgba(0, 0, 0, .45); }
+button:disabled { opacity: .7; }
+button:focus-visible, a:focus-visible { outline: 3px solid #ffd56a; outline-offset: 3px; }
+.dare { background: #ffd56a; color: #120816; border-radius: 999px; padding: 8px 18px; font-weight: 700; }
+#stats { font-size: 19px; }
+#versus { color: #ffd56a; font-weight: 700; }
+#versus:empty { display: none; }
+.row { display: flex; flex-wrap: wrap; gap: 14px 12px; justify-content: center; }
+@media (max-height: 520px) { h1 { font-size: 42px; } .screen { gap: 6px; padding-bottom: 10px; } }
